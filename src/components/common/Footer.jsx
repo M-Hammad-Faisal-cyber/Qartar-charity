@@ -1,32 +1,18 @@
 
 import React, { useState } from "react";
-import { Link, NavLink ,} from "react-router-dom";
-import logo from '../../assets/svg/logo.svg' ;
+import { useContext } from "react";
+import { AppDataContext } from "../../context/AppDataContext";
+import { Link, NavLink, } from "react-router-dom";
+import logo from '../../assets/svg/logo.svg';
 
 const Footer = () => {
   const [email, setEmail] = useState("");
 
-  const quickLinks = [
-    { name: "Home", path: "/" },
-    { name: "About Us", path: "/about" },
-    { name: "Our Campaigns", path: "/campaigns" },
-    { name: "Donor", path: "/donor" },
-    { name: "Contact", path: "/contact" },
-  ];
-
-  const resources = [
-    { name: "FAQ", path: "/faq" },
-    { name: "Blog & News", path: "/blog" },
-    { name: "Documentation", path: "/documentation" },
-    { name: "Support Center", path: "/support" },
-    { name: "Community", path: "/community" },
-  ];
-
-  const footerLinks = [
-    { name: "Privacy Policy", path: "/privacy-policy" },
-    { name: "Terms of Service", path: "/terms" },
-    { name: "Cookie Policy", path: "/cookie-policy" },
-  ];
+  const {
+    quickLinks,
+    resources,
+    footerLinks,
+  } = useContext(AppDataContext);
 
   const handleSubscribe = (e) => {
     e.preventDefault();

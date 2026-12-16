@@ -1,9 +1,15 @@
 import React from 'react'
+import DonorSlider from '../components/donor/DonorSlider'
+import CorporateSponsorship from '../components/donor/CorporateSponsorship'
+import PaymentMethods from '../components/donor/PaymentMethods'
 
 const Donor = () => {
   return (
     <div>
-        <h1>Donor</h1>
+        <DonorSlider />
+        <CorporateSponsorship />
+        <PaymentMethods />
+        <h1>Donor page</h1>
       
     </div>
   )

@@ -1,1 +1,23 @@
 @import "tailwindcss";
+
+
+
+/* Charity Hero Slider Pagination */
+
+.charity-hero-swiper .swiper-pagination {
+  bottom: 25px !important;
+}
+
+.charity-hero-swiper .swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  background: white;
+  opacity: 0.5;
+}
+
+.charity-hero-swiper .swiper-pagination-bullet-active {
+  width: 30px;
+  border-radius: 10px;
+  opacity: 1;
+  background: white;
+}

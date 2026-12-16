@@ -6,6 +6,7 @@ const ContactMap = () => {
   const address = "West Bay, Diplomatic Area, Doha, Qatar";
 
   // Google Maps Embed URL
+  // encodeURIComponent (javascript Built in) It converts special characters and spaces into a URL-safe format.
   const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(
     address
   )}&output=embed`;

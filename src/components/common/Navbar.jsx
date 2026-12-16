@@ -36,26 +36,24 @@ const Navbar = () => {
 
   return (
     <>
-
-      {/* ================= DESKTOP NAVBAR ================= */}
-
       <nav
         className={`fixed top-0 left-0 w-full z-[999]
           transition-all duration-500
           ${isScrolled
             ? "bg-white shadow-md"
             : isAuthPage
+              // there is no need to do the bg to marron like shade but i changed the backgroud to tranparent latter
               ? "bg-[#94183D]"
-              : "bg-[#bdbdbd59] backdrop-blur-sm"
+              : "bg-transparent"
           }`}
       >
 
         <div className="w-full min-h-[75px] px-5 lg:px-8 xl:px-12
-          flex items-center justify-between gap-4">
+          flex items-center justify-between gap-5">
 
           {/* LOGO */}
 
-          <Link to="/" className="flex items-center gap-3 shrink-0">
+          <Link to="/" className="flex items-center gap-4 shrink-0">
 
             <div className="w-[55px] h-[55px] rounded-xl
               bg-gradient-to-r from-[#83133E] to-[#B51D59]
@@ -77,13 +75,13 @@ const Navbar = () => {
 
           {/* DESKTOP NAVIGATION LINKS */}
 
-          <div className="hidden xl:flex items-center gap-7">
+          <div className="hidden xl:flex items-center gap-8">
 
             <NavLink
               to="/"
               end
               className={({ isActive }) => `
-                text-sm font-semibold transition-all duration-300
+                text-md font-semibold transition-all duration-300
                 ${isActive
                   ? isScrolled ? "text-[#A3154D]" : "text-white"
                   : isScrolled
@@ -98,7 +96,7 @@ const Navbar = () => {
             <NavLink
               to="/campaigns"
               className={({ isActive }) => `
-                text-sm font-semibold transition-all duration-300
+                text-md font-semibold transition-all duration-300
                 ${isActive
                   ? isScrolled ? "text-[#A3154D]" : "text-white"
                   : isScrolled
@@ -113,7 +111,7 @@ const Navbar = () => {
             <NavLink
               to="/about"
               className={({ isActive }) => `
-                text-sm font-semibold transition-all duration-300
+                text-md font-semibold transition-all duration-300
                 ${isActive
                   ? isScrolled ? "text-[#A3154D]" : "text-white"
                   : isScrolled
@@ -128,7 +126,7 @@ const Navbar = () => {
             <NavLink
               to="/donor"
               className={({ isActive }) => `
-                text-sm font-semibold transition-all duration-300
+                text-md font-semibold transition-all duration-300
                 ${isActive
                   ? isScrolled ? "text-[#A3154D]" : "text-white"
                   : isScrolled
@@ -143,7 +141,7 @@ const Navbar = () => {
             <NavLink
               to="/contact"
               className={({ isActive }) => `
-                text-sm font-semibold transition-all duration-300
+                text-md font-semibold transition-all duration-300
                 ${isActive
                   ? isScrolled ? "text-[#A3154D]" : "text-white"
                   : isScrolled
@@ -156,9 +154,6 @@ const Navbar = () => {
             </NavLink>
 
           </div>
-
-
-          {/* DESKTOP ACTION BUTTONS */}
 
           <div className="hidden xl:flex items-center gap-2 shrink-0">
 
@@ -221,9 +216,6 @@ const Navbar = () => {
 
           </div>
 
-
-          {/* MOBILE HAMBURGER BUTTON */}
-
           <button
             type="button"
             onClick={() => setMenuOpen(true)}
@@ -240,9 +232,6 @@ const Navbar = () => {
         </div>
 
       </nav>
-
-
-      {/* ================= MOBILE FULL SCREEN MENU ================= */}
 
       <div
         className={`xl:hidden fixed inset-0 z-[1000]
