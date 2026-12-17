@@ -11,6 +11,22 @@ import card3 from "../images/card_images/card3.avif";
 import card4 from "../images/card_images/card4.avif";
 import card6 from "../images/card_images/card6.avif";
 
+// about page images
+import security from '../images/security.jpg';
+import transparency from '../images/transparency.jpg';
+import trust from '../images/trust.jpg';
+
+import scandi_image from "../images/scandi_image.jpg";
+import fairness from "../images/fairness.jpg";
+import unified_records from "../images/unified_records.jpg";
+import collaborations from "../images/collaborations.jpg";
+
+import slidercompliance from "../images/about_images/Compliance.jpg";
+import slidertransparency from "../images/about_images/transparency.jpg";
+import sliderapproval from "../images/about_images/Approval.jpg";
+
+import ctaImage from "../images/Cta_image.jpg";
+
 const AppDataContext = createContext();
 
 const AppDataProvider = ({ children }) => {
@@ -49,6 +65,200 @@ const AppDataProvider = ({ children }) => {
     const aboutData = {
         title: "About Qatar Charity",
         description: "Together, we can make a difference.",
+    };
+
+    // Who We Are Data
+    const whoWeAreData = [
+        {
+            id: 1,
+            icon: "shield",
+            title: "Security",
+            description:
+                "Every donation is encrypted, monitored, and protected under Qatar’s compliance laws.",
+            image: security,
+        },
+        {
+            id: 2,
+            icon: "people",
+            title: "Transparency",
+            description:
+                "Track your donations with complete visibility from donor to beneficiary.",
+            image: transparency,
+        },
+        {
+            id: 3,
+            icon: "heart-hands",
+            title: "Trust",
+            description:
+                "Backed by RACA & integrated with Sandi for fairness and accountability.",
+            image: trust,
+        },
+    ];
+
+    // Our Mission Data
+    const missionData = {
+        title: "Our Mission",
+        description:
+            "To revolutionize charitable giving in Qatar by combining innovation, compliance, and compassion and ensuring every contribution reaches those in need with maximum impact.",
+        buttonText: "Learn More",
+    };
+
+    // What is Sandi? Data
+    const sandiData = {
+        headingPrefix: "What is ",
+        headingHighlight: "Sandi?",
+        description:
+            "Sandi is Qatar's national platform for charitable and social aid management. It ensures fairness, security, and transparency in donations by unifying data across organizations, preventing fraud, and building trust between donors, charities, and beneficiaries.",
+        buttonText: "Learn More",
+        image: scandi_image,
+        features: [
+            {
+                id: 1,
+                icon: "shield",
+                title: "Fairness & Security",
+                description:
+                    "Prevents duplicate beneficiaries, ensuring aid reaches those who truly need it.",
+                image: fairness,
+            },
+            {
+                id: 2,
+                icon: "database",
+                title: "Unified Records",
+                description:
+                    "Maintains a centralized national database of all charitable transactions.",
+                image: unified_records,
+            },
+            {
+                id: 3,
+                icon: "collaboration",
+                title: "Collaboration",
+                description:
+                    "Connects charities, government, and donors for more impactful giving.",
+                image: collaborations,
+            },
+        ],
+    };
+
+
+    // Mission, Vision & Values Data
+    const missionVisionData = {
+        heading: "Mission, Vision & Values",
+        subtitle:
+            "Guided by integrity, innovation, and compliance, we're building Qatar's most trusted and impactful digital donation ecosystem.",
+        missionVisionCards: [
+            {
+                id: 1,
+                title: "Mission",
+                description:
+                    "To provide a secure, transparent, and efficient digital donation system that ensures fairness and accountability across Qatar.",
+            },
+            {
+                id: 2,
+                title: "Vision",
+                description:
+                    "To create a future where every donation is traceable, impactful, and trusted — driving social progress in Qatar and beyond.",
+            },
+        ],
+        values: [
+            {
+                id: 1,
+                icon: "target",
+                title: "Compliance",
+                description:
+                    "Strictly aligned with RACA regulations to ensure all donations are legitimate and ethical.",
+                gradient: "from-[#8F1F49] via-[#B32D5B] to-[#D45A7C]",
+            },
+            {
+                id: 2,
+                icon: "eye",
+                title: "Transparency",
+                description:
+                    "Donors, charities, and regulators enjoy complete visibility into donation flows.",
+                gradient: "from-[#7B1E3C] via-[#68172F] to-[#5A1229]",
+            },
+            {
+                id: 3,
+                icon: "lightbulb",
+                title: "Innovation",
+                description:
+                    "Integrating Blockchain, AI, and AR/VR to redefine digital giving in Qatar.",
+                gradient: "from-[#7B1E3C] via-[#61152D] to-[#4B0E21]",
+            },
+        ],
+    };
+
+    // How It Works Data
+    const howItWorksData = {
+        heading: "How It Works",
+        steps: [
+            {
+                id: 1,
+                icon: "donor",
+                title: "Donor",
+                description: "Chooses a campaign and makes a secure donation.",
+            },
+            {
+                id: 2,
+                icon: "charity",
+                title: "Charity",
+                description: "Receives funds and manages aid distribution.",
+            },
+            {
+                id: 3,
+                icon: "sandi-sync",
+                title: "Sandi Sync",
+                description: "Ensures no duplicate beneficiaries.",
+            },
+            {
+                id: 4,
+                icon: "raca",
+                title: "Authority (RACA)",
+                description: "Monitors donations in real-time.",
+            },
+        ],
+    };
+
+
+    // Oversight & Compliance Data
+    const oversightData = [
+        {
+            id: 1,
+            icon: "file-check",
+            title: "Campaign Approval",
+            description:
+                "Every campaign is reviewed and verified by RACA before launch.",
+            image: sliderapproval,
+        },
+        {
+            id: 2,
+            icon: "scales",
+            title: "Compliance",
+            description:
+                "Strict financial monitoring & anti-fraud mechanisms ensure trust.",
+            image: slidercompliance,
+        },
+        {
+            id: 3,
+            icon: "shield-check",
+            title: "Transparency",
+            description:
+                "Blockchain provides tamper-proof donation and fund tracking.",
+            image: slidertransparency
+            ,
+        },
+    ];
+
+    // Join CTA Banner Data
+    const ctaData = {
+        title: "Join us in making donations transparent and impactful",
+        subtitle: "Be part of a trusted system backed by RACA & integrated with Sandi",
+        backgroundImage: ctaImage,
+        primaryButton: {
+            text: "Donate Now"
+        },
+        secondaryButton: {
+            text: "Register as Charity",
+        },
     };
 
     // Donor Page Data
@@ -292,13 +502,20 @@ const AppDataProvider = ({ children }) => {
                 sliderData,
                 campaignsData,
                 aboutData,
+                whoWeAreData,
+                missionData,
+                sandiData,
+                missionVisionData,
+                howItWorksData,
+                oversightData,
+                ctaData , 
                 donorData,
                 sponsorshipData,
                 paymentMethodsData,
                 activecampaignsData,
                 transparencyData,
                 impactVideosData,
-                chooseusData ,
+                chooseusData,
                 contactData,
                 quickLinks,
                 resources,
