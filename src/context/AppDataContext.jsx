@@ -1,5 +1,9 @@
 
 import React, { createContext } from "react";
+
+import campaignHero from "../images/campaign_images/campaignHero.avif";
+import campainabout from "../images/campaign_images/campaign_about.avif";
+
 import image1 from "../images/slider_images/silder_images2.avif";
 import image2 from "../images/slider_images/slider_images3.avif";
 import image3 from "../images/slider_images/slider_images1.avif";
@@ -61,10 +65,149 @@ const AppDataProvider = ({ children }) => {
         // Add your campaign objects here
     ];
 
+    // Campaign Page Hero Data
+    const campaignHeroData = {
+        icon: "handshake",
+        title: "Start Your Charity Campaign",
+        subtitle:
+            "Share your story, raise awareness, and inspire people to make a difference through collective support.",
+        backgroundImage: campaignHero,
+    };
+
+    // Campaign Page — How It Works Data
+    const campaignHowItWorksData = [
+        {
+            id: 1,
+            icon: "🤝",
+            title: "Choose a Campaign",
+            description:
+                "Browse through various causes and select the campaign you'd like to support. Every campaign is transparent with clear goals.",
+        },
+        {
+            id: 2,
+            icon: "💲",
+            title: "Make a Donation",
+            description:
+                "Contribute securely through our platform. Even the smallest amount can bring life-changing impact to someone in need.",
+        },
+        {
+            id: 3,
+            icon: "😊",
+            title: "See the Impact",
+            description:
+                "Track the progress of campaigns you supported and witness the real change your contribution has created.",
+        },
+    ];
+
+    // Campaign Page — About Our Cause Data
+    const aboutCauseData = {
+        title: "About Our Cause",
+        image: campainabout,
+        paragraphs: [
+            "We are committed to making a difference by supporting vulnerable communities through education, healthcare, and emergency relief. Every campaign is designed to bring real change to those who need it most.",
+            "With your support, we've impacted thousands of lives, built schools, provided medical aid, and delivered relief during natural disasters. Together, we can continue to spread hope and kindness.",
+        ],
+    };
+
+
+
+    // Campaigns Page Data
+    const camcampaignsData = [
+        {
+            id: 1,
+            image: campaignMedical,
+            category: "Health",
+            title: "Medical Aid for Children",
+            description:
+                "Providing medical assistance to underprivileged children in rural areas.",
+            goal: 100000,
+            raised: 65000,
+            startDate: "5/1/2023",
+            endDate: "12/31/2023",
+        },
+        {
+            id: 2,
+            image: campaignEducation,
+            category: "Education",
+            title: "Education for All",
+            description:
+                "Building schools and providing educational materials for children in need.",
+            goal: 100000,
+            raised: 42000,
+            startDate: "6/15/2023",
+            endDate: "11/30/2023",
+        },
+        {
+            id: 3,
+            image: campaignRelief,
+            category: "Relief",
+            title: "Flood Relief Fund",
+            description:
+                "Helping communities affected by recent floods with essential supplies and rebuilding efforts.",
+            goal: 200000,
+            raised: 176000,
+            startDate: "7/1/2023",
+            endDate: "10/31/2023",
+        },
+        {
+            id: 4,
+            image: campaignFood,
+            category: "Hunger",
+            title: "Food for Families",
+            description:
+                "Distributing food packages to low-income families to fight hunger.",
+            goal: 80000,
+            raised: 55000,
+            startDate: "8/1/2023",
+            endDate: "12/15/2023",
+        },
+        {
+            id: 5,
+            image: campaignWater,
+            category: "Environment",
+            title: "Clean Water Project",
+            description:
+                "Building wells and providing clean water to communities in need.",
+            goal: 120000,
+            raised: 90000,
+            startDate: "9/10/2023",
+            endDate: "2/28/2024",
+        },
+        {
+            id: 6,
+            image: campaignHunger,
+            category: "Food & Nutrition",
+            title: "Hunger Free Drive",
+            description:
+                "Distributing meals and ration packs to homeless families and underprivileged communities to fight hunger and malnutrition.",
+            goal: 120000,
+            raised: 47000,
+            startDate: "9/1/2023",
+            endDate: "2/28/2024",
+        },
+    ];
+
     // About Page Data
-    const aboutData = {
-        title: "About Qatar Charity",
-        description: "Together, we can make a difference.",
+
+    // About Page Hero Data
+    const aboutHeroData = {
+        titleLine1: "Join Us in Making",
+        titleLine2: "Donations Transparent",
+        subtitle:
+            "Be part of a trusted system backed by RACA & integrated with Sandi",
+        backgroundImage: image2,
+        primaryButton: {
+            text: "Donate Now",
+        },
+        secondaryButton: {
+            text: "Our Campaigns",
+        },
+        stats: [
+            { id: 1, value: "50K+", label: "Lives Impacted" },
+            { id: 2, value: "120+", label: "Campaigns" },
+            { id: 3, value: "100%", label: "Transparency" },
+            { id: 4, value: "24/7", label: "Support Hours" },
+        ],
     };
 
     // Who We Are Data
@@ -217,6 +360,8 @@ const AppDataProvider = ({ children }) => {
             },
         ],
     };
+
+
 
 
     // Oversight & Compliance Data
@@ -501,14 +646,18 @@ const AppDataProvider = ({ children }) => {
             value={{
                 sliderData,
                 campaignsData,
-                aboutData,
+                campaignHeroData,
+                campaignHowItWorksData,
+                camcampaignsData ,
+                aboutCauseData,
+                aboutHeroData,
                 whoWeAreData,
                 missionData,
                 sandiData,
                 missionVisionData,
                 howItWorksData,
                 oversightData,
-                ctaData , 
+                ctaData,
                 donorData,
                 sponsorshipData,
                 paymentMethodsData,

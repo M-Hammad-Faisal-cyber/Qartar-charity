@@ -34,7 +34,7 @@ const JoinCta = () => {
 
                     {/* Primary — Donate Now */}
                     <Link
-                        to="/honor"
+                        to="/donor"
                         className="inline-flex w-full items-center justify-center rounded-lg bg-white px-6 py-2.5 text-sm font-semibold text-[#8A1538] shadow-md transition duration-300 hover:bg-gray-100 hover:shadow-lg sm:w-auto sm:text-base"
                     >
                         {ctaData.primaryButton.text}
