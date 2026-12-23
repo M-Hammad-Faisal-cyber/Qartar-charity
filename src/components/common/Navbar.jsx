@@ -48,7 +48,7 @@ const Navbar = () => {
           }`}
       >
 
-        <div className="w-full min-h-[75px] px-5 lg:px-8 xl:px-12
+        <div className="w-full min-h-[85px] px-5 lg:px-8 xl:px-12
           flex items-center justify-between gap-5">
 
           {/* LOGO */}

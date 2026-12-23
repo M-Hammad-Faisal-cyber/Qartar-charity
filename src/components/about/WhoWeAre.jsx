@@ -71,13 +71,13 @@ const WhoWeAre = () => {
                 <div className="mx-auto max-w-7xl">
 
                     {/* Heading */}
-                    <div className="mb-10 text-center">
+                    <div data-aos="fade-up" className="mb-10 text-center">
                         <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[2.75rem]">
                             <span className="text-[#3B2A26]">Who </span>
                             <span className="text-[#7B1E3C]">We Are</span>
                         </h2>
 
-                        <p className="mx-auto mt-4 max-w-2xl text-base leading-8 text-gray-600 sm:text-lg sm:leading-8">
+                        <p data-aos="fade-up" data-aos-delay="200" className="mx-auto mt-4 max-w-2xl text-base leading-8 text-gray-600 sm:text-lg sm:leading-8">
                             We are Qatar’s trusted national donation platform, dedicated to building secure,
                             transparent, and impactful giving experiences.
                         </p>
@@ -87,6 +87,7 @@ const WhoWeAre = () => {
                     <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
                         {whoWeAreData.map((item) => (
                             <div
+                                data-aos="zoom-in" data-aos-delay="300"
                                 key={item.id}
                                 className="relative flex min-h-[300px] flex-col items-center justify-center overflow-hidden rounded-2xl px-6 py-10 text-center shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:min-h-[320px] sm:px-8"
                             >
@@ -123,7 +124,7 @@ const WhoWeAre = () => {
 
             <section className="w-full bg-white px-4 pb-12 pt-10 sm:px-6 sm:pb-14 sm:pt-12 lg:px-8 lg:pb-20 lg:pt-14">
 
-                <div className="mx-auto max-w-7xl">
+                <div data-aos="fade-up" className="mx-auto max-w-7xl">
 
                     <div className="rounded-3xl bg-[#FBF9F8] px-6 py-6 text-center border border-orange-100 shadow-md sm:px-10 sm:py-10 lg:py-14">
 

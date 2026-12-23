@@ -110,7 +110,7 @@ const PaymentMethods = () => {
 
         {/* Section Heading */}
         <div className="mb-8 text-center md:mb-10">
-          <h2 className="text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+          <h2 data-aos="zoom-in" className="text-2xl font-bold text-white sm:text-3xl md:text-4xl">
             Choose a Payment Method
           </h2>
         </div>
@@ -120,8 +120,9 @@ const PaymentMethods = () => {
 
           {paymentMethodsData.map((item) => (
             <div
+              data-aos="zoom-in-up"
               key={item.id}
-              className="flex h-full flex-col items-center rounded-2xl bg-white px-5 py-7 text-center shadow-md transition-all duration-400 ease-in hover:rotate-2 hover:shadow-xl sm:px-5 sm:py-8"
+              className="flex h-full flex-col items-center rounded-2xl bg-white px-5 py-7 text-center shadow-md transition-all duration-600 ease-in hover:rotate-1 hover:shadow-xl sm:px-5 sm:py-8"
             >
               {/* Icon */}
               <div className="mb-3 text-[#A52655]">

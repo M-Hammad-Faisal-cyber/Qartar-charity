@@ -30,7 +30,7 @@ const Footer = () => {
       <div className="grid grid-cols-1 gap-y-10 px-5 pt-20 pb-16 sm:grid-cols-2 sm:px-8 lg:grid-cols-[1.15fr_1.1fr_1.1fr_1fr] lg:gap-x-10 lg:px-10">
 
         {/* Brand Section */}
-        <div>
+        <div data-aos="fade-up">
           <div className="mb-6 flex items-center gap-3">
 
             {/* Logo */}
@@ -53,14 +53,18 @@ const Footer = () => {
         </div>
 
         {/* Quick Links */}
-        <div>
+        <div data-aos="fade-up">
           <h3 className="mb-6 text-lg font-semibold">
             Quick Links
           </h3>
 
           <ul className="space-y-4 text-sm text-gray-300 sm:text-base">
             {quickLinks.map((item, index) => (
-              <li key={index}>
+              <li
+                key={index}
+                data-aos="fade-right"
+                data-aos-delay={index * 80}
+              >
                 <NavLink
                   to={item.path}
                   className="transition-colors duration-300 hover:text-white"
@@ -73,14 +77,18 @@ const Footer = () => {
         </div>
 
         {/* Resources */}
-        <div>
+        <div data-aos="fade-up">
           <h3 className="mb-6 text-lg font-semibold">
             Resources
           </h3>
 
           <ul className="space-y-4 text-sm text-gray-300 sm:text-base">
             {resources.map((item, index) => (
-              <li key={index}>
+              <li
+                key={index}
+                data-aos="fade-right"
+                data-aos-delay={index * 80}
+              >
                 <NavLink
                   to={item.path}
                   className="transition-colors duration-300 hover:text-white"
@@ -93,12 +101,15 @@ const Footer = () => {
         </div>
 
         {/* Contact Us */}
-        <div>
+        <div data-aos="fade-up">
           <h3 className="mb-6 text-lg font-semibold">
             Contact Us
           </h3>
 
-          <ul className="space-y-5 text-sm leading-7 text-gray-300 sm:text-base">
+          <ul
+            data-aos="fade-right"
+            data-aos-delay="200"
+            className="space-y-5 text-sm leading-7 text-gray-300 sm:text-base">
 
             <li>
               Doha, Qatar
@@ -134,7 +145,7 @@ const Footer = () => {
         <div className="flex flex-col justify-between gap-7 px-5 py-12 sm:px-8 lg:flex-row lg:items-center lg:gap-12 lg:px-10">
 
           {/* Newsletter Text */}
-          <div className="max-w-xl">
+          <div data-aos="fade-right" className="max-w-xl">
             <h3 className="mb-4 text-lg font-semibold sm:text-xl">
               Stay Updated with Our Initiatives
             </h3>
@@ -147,6 +158,7 @@ const Footer = () => {
 
           {/* Newsletter Form */}
           <form
+            data-aos="fade-left"
             onSubmit={handleSubscribe}
             className="flex w-full flex-col gap-3 sm:flex-row lg:w-[49%]"
           >
@@ -184,6 +196,8 @@ const Footer = () => {
               <NavLink
                 key={index}
                 to={item.path}
+                data-aos="fade-right"
+                data-aos-delay={index * 80}
                 className="transition-colors duration-300 hover:text-white"
               >
                 {item.name}

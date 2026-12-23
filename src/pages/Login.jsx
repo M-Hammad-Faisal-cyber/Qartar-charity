@@ -90,7 +90,7 @@ const Login = () => {
       <div className="relative w-full max-w-3xl overflow-hidden rounded-xl border border-gray-600 bg-white shadow-xl">
         {/* Card Header */}
         <div className="bg-[#F3E8EB] px-5 py-5 text-center sm:py-5">
-          <h1 className="font-serif text-2xl font-bold text-[#111C2D] sm:text-3xl">
+          <h1 data-aos="fade-up" className="font-serif text-2xl font-bold text-[#111C2D] sm:text-3xl">
             Join The Movement
           </h1>
         </div>
@@ -102,7 +102,7 @@ const Login = () => {
 
             {/* Email Field */}
             <div>
-              <label className="mb-2 mt-2 block text-sm font-semibold text-[#111C2D] sm:text-base">
+              <label data-aos="fade-up-left" className="mb-2 mt-2 block text-sm font-semibold text-[#111C2D] sm:text-base">
                 Email Address
               </label>
 
@@ -136,7 +136,7 @@ const Login = () => {
 
             {/* Password Field */}
             <div>
-              <label className="mb-2 mt-2 block text-sm font-semibold text-[#111C2D] sm:text-base">
+              <label data-aos="fade-up-left" className="mb-2 mt-2 block text-sm font-semibold text-[#111C2D] sm:text-base">
                 Password
               </label>
 

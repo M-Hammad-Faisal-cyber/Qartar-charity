@@ -59,12 +59,12 @@ const ContactSection = () => {
       <section className="bg-white px-5 py-12 sm:px-8 lg:px-10">
 
         {/* Section Heading */}
-        <div className="mx-auto mb-12 max-w-4xl text-center">
-          <h2 className="mb-4 text-3xl font-bold text-[#111827] sm:text-4xl">
+        <div className="mx-auto mb-16 max-w-4xl text-center">
+          <h2 data-aos="fade-down" className="mb-4 text-3xl font-bold text-[#111827] sm:text-4xl">
             Get In Touch
           </h2>
 
-          <p className="text-base leading-7 text-gray-500 sm:text-lg">
+          <p data-aos="fade-up" className="text-base leading-7 text-gray-500 sm:text-lg">
             We'd love to hear from you. Reach out to us with any questions or inquiries.
           </p>
         </div>
@@ -73,10 +73,10 @@ const ContactSection = () => {
         <div className="mx-auto grid max-w-screen-2xl grid-cols-1 items-start gap-8 lg:grid-cols-2">
 
           {/* Contact Form */}
-          <div className="overflow-hidden rounded-xl bg-white shadow-lg">
+          <div data-aos="fade-up" className="overflow-hidden rounded-xl bg-white shadow-lg">
 
             {/* Form Header */}
-            <div className="bg-gradient-to-r from-[#94183D] to-[#690F2D] px-6 py-6 sm:px-8">
+            <div  className="bg-gradient-to-r from-[#94183D] to-[#690F2D] px-6 py-6 sm:px-8">
               <h3 className="flex items-center gap-3 text-xl font-semibold text-white">
                 <svg
                   viewBox="0 0 24 24"
@@ -209,7 +209,7 @@ const ContactSection = () => {
           <div className="space-y-8">
 
             {/* Contact Information Card */}
-            <div className="rounded-xl bg-white p-6 shadow-lg sm:p-8">
+            <div data-aos="zoom-in-left"  className="rounded-xl bg-white p-6 shadow-lg sm:p-8">
 
               <h3 className="flex items-center gap-3 border-b border-gray-200 pb-4 text-xl font-bold text-[#111827]">
                 <svg
@@ -297,7 +297,7 @@ const ContactSection = () => {
             </div>
 
             {/* Quick Support Card */}
-            <div className="rounded-xl bg-white p-6 shadow-lg sm:p-8">
+            <div data-aos="zoom-in-left" className="rounded-xl bg-white p-6 shadow-lg sm:p-8">
 
               <h3 className="flex items-center gap-3 border-b border-gray-200 pb-4 text-xl font-bold text-[#111827]">
                 <svg
@@ -313,7 +313,7 @@ const ContactSection = () => {
               <div className="space-y-7 pt-6">
 
                 {/* Download Receipts */}
-                <NavLink to="/donor/receipts" className="flex items-center gap-4">
+                <NavLink to="" className="flex items-center gap-4">
                   <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-pink-100 text-[#94183D]">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="size-5">
                       <path d="M6 2h9l5 5v15H6V2Zm8 1v5h5M9 12h8v1H9v-1Zm0 3h8v1H9v-1Zm0 3h6v1H9v-1Z" />
@@ -331,7 +331,7 @@ const ContactSection = () => {
                 </NavLink>
 
                 {/* Donation History */}
-                <NavLink to="/donor/history" className="flex items-center gap-4">
+                <NavLink to="" className="flex items-center gap-4">
                   <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-pink-100 text-[#94183D]">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="size-5">
                       <path d="M4 5a8 8 0 0 1 13.5 5.7 7.8 7.8 0 0 1-1.2 4.1L20 19l-5.1-1.3A8 8 0 1 1 4 5Zm15 6a5 5 0 0 1-1 3l3 3-4.5-1a6 6 0 0 1-2 .7A8 8 0 0 0 19 11Z" />
@@ -349,7 +349,7 @@ const ContactSection = () => {
                 </NavLink>
 
                 {/* FAQs */}
-                <NavLink to="/faq" className="flex items-center gap-4">
+                <NavLink to="" className="flex items-center gap-4">
                   <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-pink-100 text-[#94183D]">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="size-5">
                       <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 17a1.2 1.2 0 1 1 0-2.4A1.2 1.2 0 0 1 12 19Zm1.5-5.5c-.8.6-1 1-1 2h-2c0-2 .5-2.8 1.8-3.8.8-.6 1.2-1 1.2-1.8a1.5 1.5 0 0 0-3 0h-2a3.5 3.5 0 0 1 7 0c0 1.6-.8 2.5-2 3.6Z" />

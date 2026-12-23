@@ -73,7 +73,7 @@ const DonationImpact = () => {
             <div className="mx-auto max-w-7xl">
 
                 {/*  SECTION 1 — HEADING + 3 STEPS*/}
-                <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
+                <div data-aos="fade-up" className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
 
                     {/* Badge */}
                     <span className="inline-flex items-center gap-2 rounded-full bg-[#FCE8F0] px-4 py-1.5 text-sm font-semibold text-[#8A1538]">
@@ -107,20 +107,21 @@ const DonationImpact = () => {
 
                     {steps.map((step) => (
                         <div
+                            data-aos="fade-up"
                             key={step.id}
                             className="flex flex-col items-center text-center"
                         >
 
                             {/* Icon Box + Number Badge */}
                             <div className="relative">
-                                <div
+                                <div data-aos="zoom-in" 
                                     className={`flex h-16 w-16 items-center justify-center rounded-2xl ${step.bg} text-white shadow-md sm:h-20 sm:w-20`}
                                 >
                                     {renderStepIcon(step.icon)}
                                 </div>
 
                                 {/* Number badge */}
-                                <span className="absolute -left-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#8A1538] bg-white text-sm font-bold text-[#8A1538] shadow-sm">
+                                <span data-aos="flip-left" className="absolute -left-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#8A1538] bg-white text-sm font-bold text-[#8A1538] shadow-sm">
                                     {step.number}
                                 </span>
                             </div>

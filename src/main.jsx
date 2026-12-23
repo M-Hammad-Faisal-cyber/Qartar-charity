@@ -6,6 +6,22 @@ import App from './App.jsx'
 // we created the context AppDataprovider so using it
 import { AppDataProvider } from './context/AppDataContext.jsx'
 
+// AOS
+import AOS from "aos";
+import "aos/dist/aos.css";
+
+// Initialize AOS once
+AOS.init({
+  duration: 1000,
+  delay: 200,
+  offset: 100,
+  easing: "ease-in-out",
+  once: true,
+  mirror: false,
+  anchorPlacement: "top-bottom",
+});
+
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <AppDataProvider >

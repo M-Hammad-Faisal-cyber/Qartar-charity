@@ -85,7 +85,7 @@ const TrustedCommunity = () => {
             <div className="mx-auto max-w-[1360px]">
 
                 {/*  HEADING*/}
-                <div className="mx-auto mb-6 max-w-4xl text-center sm:mb-8">
+                <div data-aos="fade-up" className="mx-auto mb-6 max-w-4xl text-center sm:mb-8">
                     <h2 className="text-xl font-bold leading-tight text-[#4A2E2B] sm:text-2xl lg:text-3xl">
                         {heading}
                     </h2>
@@ -98,20 +98,20 @@ const TrustedCommunity = () => {
                 {/* THREE CARDS GRID */}
                 <div className="grid grid-cols-1 gap-4 py-2 sm:py-3 md:grid-cols-3 lg:gap-5">
 
-                    {/* ---------- CARD 1: Official Partnerships ---------- */}
-                    <div className="flex min-h-[240px] h-full flex-col rounded-2xl bg-white p-5 text-center shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:min-h-[280px] sm:p-7">
+                    {/* CARD 1: Official Partnerships */}
+                    <div data-aos="fade-up" className="flex min-h-[240px] h-full flex-col rounded-2xl bg-white p-5 text-center shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:min-h-[280px] sm:p-7">
 
                         <h3 className="text-base font-semibold text-gray-800 sm:text-lg">
                             {partnerships.title}
                         </h3>
 
-                        <span className="mx-auto mb-5 mt-2 block h-0.5 w-10 rounded-full bg-[#8A1538]" />
+                        <span data-aos="zoom-in" className="mx-auto mb-5 mt-2 block h-0.5 w-10 rounded-full bg-[#8A1538]" />
 
                         <div className="flex flex-1 items-center justify-center gap-4 sm:gap-6">
 
                             {partnerships.items.map((item, idx) => (
                                 <React.Fragment key={item.id}>
-                                    <div className="flex flex-col items-center pb-6">
+                                    <div data-aos="zoom-in" data-aos-delay={400 + idx * 120} data-aos-duration="500" className="flex flex-col items-center pb-6">
                                         <div
                                             className={`flex h-[60px] w-[60px] items-center justify-center rounded-xl ${item.bg} shadow-md`}
                                         >
@@ -135,19 +135,29 @@ const TrustedCommunity = () => {
 
                     </div>
 
-                    {/* ---------- CARD 2: Our Impact ---------- */}
-                    <div className="flex min-h-[240px] h-full flex-col rounded-2xl bg-white p-5 text-center shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:min-h-[280px] sm:p-7">
-
+                    {/* CARD 2: Our Impact  */}
+                    <div
+                        data-aos="fade-up"
+                        className="flex min-h-[240px] h-full flex-col rounded-2xl bg-white p-5 text-center shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:min-h-[280px] sm:p-7"
+                    >
                         <h3 className="text-base font-semibold text-gray-800 sm:text-lg">
                             {impact.title}
                         </h3>
 
-                        <span className="mx-auto mb-5 mt-2 block h-0.5 w-10 rounded-full bg-[#8A1538]" />
+                        <span
+                            data-aos="zoom-in"
+                            className="mx-auto mb-5 mt-2 block h-0.5 w-10 rounded-full bg-[#8A1538]"
+                        />
 
                         <div className="grid flex-1 grid-cols-2 items-center gap-x-3 gap-y-4">
-
-                            {impact.stats.map((stat) => (
-                                <div key={stat.id} className="flex flex-col items-center pb-6">
+                            {impact.stats.map((stat, idx) => (
+                                <div
+                                    key={stat.id}
+                                    data-aos="zoom-in"
+                                    data-aos-delay={500 + idx * 120}
+                                    data-aos-duration="1400"
+                                    className="flex flex-col items-center pb-6"
+                                >
                                     <span className="text-xl font-bold leading-none text-[#8A1538] sm:text-2xl">
                                         {stat.value}
                                     </span>
@@ -157,46 +167,51 @@ const TrustedCommunity = () => {
                                     </span>
                                 </div>
                             ))}
-
                         </div>
-
                     </div>
 
                     {/* ---------- CARD 3: Security & Trust ---------- */}
-                    <div className="flex min-h-[240px] h-full flex-col rounded-2xl bg-white p-5 text-center shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:min-h-[280px] sm:p-7">
-
+                    <div
+                        data-aos="fade-up"
+                        data-aos-delay="200"
+                        className="flex min-h-[240px] h-full flex-col rounded-2xl bg-white p-5 text-center shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:min-h-[280px] sm:p-7"
+                    >
                         <h3 className="text-base font-semibold text-gray-800 sm:text-lg">
                             {security.title}
                         </h3>
 
-                        <span className="mx-auto mb-5 mt-2 block h-0.5 w-10 rounded-full bg-[#8A1538]" />
+                        <span
+                            data-aos="zoom-in"
+                            className="mx-auto mb-5 mt-2 block h-0.5 w-10 rounded-full bg-[#8A1538]"
+                        />
 
                         <div className="grid flex-1 grid-cols-2 items-center gap-x-3 gap-y-4">
-
-                            {security.items.map((item) => (
-                                <div key={item.id} className="flex flex-col items-center ">
+                            {security.items.map((item, idx) => (
+                                <div
+                                    key={item.id}
+                                    data-aos="zoom-in"
+                                    data-aos-delay={400 + idx * 120}
+                                    data-aos-duration="500"
+                                    className="flex flex-col items-center"
+                                >
                                     <div className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-[#FAF7F4] text-[#8A1538]">
                                         {renderSecurityIcon(item.icon)}
                                     </div>
 
-                                    <span className="mt-2 text-xs font-small text-gray-700 sm:text-sm">
+                                    <span className="mt-2 text-xs font-medium text-gray-700 sm:text-sm">
                                         {item.label}
                                     </span>
                                 </div>
                             ))}
-
                         </div>
-
                     </div>
 
                 </div>
 
-                {/* ==========================================================
-                    BOTTOM COMPLIANCE BAR
-                   ========================================================== */}
+                {/* BOTTOM COMPLIANCE BAR */}
                 <div className="mt-6 border-t border-gray-300/70 pt-4">
 
-                    <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
+                    <div data-aos="fade-right" className="flex flex-col items-center justify-between gap-3 sm:flex-row">
 
                         <div className="flex items-center gap-2">
                             <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#8A1538] text-white">
@@ -218,7 +233,7 @@ const TrustedCommunity = () => {
                             </span>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-center gap-2.5">
+                        <div  className="flex flex-wrap items-center justify-center gap-2.5">
 
                             {footer.badges.map((badge) => (
                                 <div

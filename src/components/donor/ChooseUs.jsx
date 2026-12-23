@@ -82,7 +82,7 @@ const ChooseUs = () => {
                 <div className="mx-auto max-w-7xl">
 
                     {/* Section Heading */}
-                    <div className="mt-8 mb-10 text-center sm:mb-10">
+                    <div data-aos="fade-up" className="mt-8 mb-10 text-center sm:mb-10">
 
                         <span className="inline-flex items-center gap-2 rounded-full bg-[#FCE8F0] px-3 py-2 text-lg font-light text-[#A52655]">
                             <span className="text-xl">♡</span>
@@ -106,6 +106,7 @@ const ChooseUs = () => {
 
                         {chooseusData.map((item) => (
                             <div
+                                data-aos="zoom-out"
                                 key={item.id}
                                 className="flex h-full flex-col items-center rounded-2xl bg-white px-2 py-8 text-center shadow-md transition-all duration-400 hover:rotate-2 hover:shadow-lg sm:px-3 sm:py-9"
                             >
@@ -129,7 +130,7 @@ const ChooseUs = () => {
                     </div>
 
                     {/* Bottom Donation CTA */}
-                    <div className="mx-auto mt-14 flex max-w-3xl flex-col items-center justify-between gap-2 rounded-2xl bg-white px-5 py-7 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl sm:flex-row sm:px-9 sm:py-6">
+                    <div data-aos="zoom-in" className="mx-auto mt-14 flex max-w-3xl flex-col items-center justify-between gap-2 rounded-2xl bg-white px-5 py-7 shadow-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-xl sm:flex-row sm:px-9 sm:py-6">
                         {/* Left Content */}
                         <div className="flex items-center gap-4">
 

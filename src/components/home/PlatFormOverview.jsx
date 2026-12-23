@@ -142,7 +142,7 @@ const PlatFormOverview = () => {
     };
 
     return (
-        <div className="w-full">
+        <div className="w-full mt-20">
 
             {/* ==========================================================
                 SECTION 1 — TRANSFORMING CHARITABLE GIVING

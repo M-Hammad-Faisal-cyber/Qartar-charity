@@ -15,11 +15,11 @@ const CorporateSponsorship = () => {
 
                 {/* Section Heading */}
                 <div className="mx-auto mb-8 max-w-3xl text-center md:mb-8">
-                    <h2 className="text-3xl font-bold leading-tight text-[#1D2939] sm:text-4xl">
+                    <h2  data-aos="fade-down" className="text-3xl font-bold leading-tight text-[#1D2939] sm:text-4xl">
                         Corporate Sponsorship
                     </h2>
 
-                    <p className="mt-3 text-sm leading-7 text-gray-600 sm:text-base sm:leading-6">
+                    <p data-aos="fade-up"  className="mt-3 text-sm leading-7 text-gray-600 sm:text-base sm:leading-6">
                         Partner with us to create long-lasting social impact. Our corporate sponsorship program <br />
                         provides verified reports, branding visibility, and impactful opportunities for companies to give <br/>
                         back.
@@ -27,7 +27,7 @@ const CorporateSponsorship = () => {
                 </div>
 
                 {/* Sponsorship Cards */}
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+                <div data-aos="fade-up" data-aos-delay="200" className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
 
                     {sponsorshipData.map((item) => (
                         <div
@@ -58,6 +58,8 @@ const CorporateSponsorship = () => {
                 {/* CTA Button */}
                 <div className="mt-10 flex justify-center md:mt-12">
                     <NavLink
+                        data-aos="fade-up"
+                        data-aos-delay="300"
                         to="/contact"
                         className="inline-flex items-center justify-center rounded-full bg-[#A52655] px-5 py-2 text-sm font-semibold text-white shadow-sm transition duration-300 hover:bg-[#85183F] hover:shadow-md sm:px-8 sm:py-3.5 sm:text-base"
                     >

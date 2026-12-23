@@ -1,4 +1,4 @@
-import React from 'react'
+import React , { useEffect } from 'react'
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import Home from './pages/Home';
@@ -8,13 +8,23 @@ import Donor from './pages/Donor';
 import Contact from './pages/Contact';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
-import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, Outlet, RouterProvider, useLocation } from 'react-router-dom';
 import ScrollToTop from './components/common/ScrollToTop';
 import Register from './pages/Register';
+import AOS from 'aos';
 
 
 
 const MainFunction = () => {
+
+  const { pathname } = useLocation();
+
+  // Re-scan AOS whenever the route changes
+  useEffect(() => {
+    AOS.refreshHard();
+  }, [pathname]);
+
+
   return (
     <div>
       <ScrollToTop />
@@ -38,7 +48,7 @@ const router = createBrowserRouter([
       { path: "/donor", element: <Donor /> },
       { path: "/contact", element: <Contact /> },
       { path: "/login", element: <Login /> },
-      { path: "/register" , element: <Register />}
+      { path: "/register", element: <Register /> }
 
     ]
   },

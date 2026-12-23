@@ -22,15 +22,15 @@ const ContactHero = () => {
       <div className="relative z-10 mx-auto max-w-5xl text-center text-white">
 
         {/* Heading */}
-        <h1 className="font-serif text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl xl:text-6xl">
+        <h1 data-aos="fade-up" data-aos-delay="200" className="font-serif text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl xl:text-6xl">
           We'd love to hear from you
         </h1>
 
         {/* Decorative Line */}
-        <div className="mx-auto my-7 h-1 w-20 rounded-full bg-[#94183D]" />
+        <div data-aos="fade-up" data-aos-delay="300"  className="mx-auto my-7 h-1 w-20 rounded-full bg-[#94183D]" />
 
         {/* Description */}
-        <p className="mx-auto max-w-4xl text-lg leading-8 text-gray-100 sm:text-xl sm:leading-9">
+        <p data-aos="fade-up" data-aos-delay="400" className="mx-auto max-w-4xl text-lg leading-8 text-gray-100 sm:text-xl sm:leading-9">
           Whether it's about donations, receipts, or support — our team
           is here to help you.
           <span className="ml-2 inline-block font-semibold text-pink-200">
@@ -39,7 +39,7 @@ const ContactHero = () => {
         </p>
 
         {/* Action Buttons */}
-        <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <div data-aos="fade-up" data-aos-delay="500" className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
 
           <Link
             to="/campaigns"

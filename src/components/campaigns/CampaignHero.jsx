@@ -52,20 +52,21 @@ const CampaignHero = () => {
             />
 
             {/* Content */}
-            <div className="relative z-10 mx-auto flex min-h-[460px] max-w-5xl flex-col items-center justify-center px-4 pb-8 pt-20 text-center sm:min-h-[500px] sm:px-6 sm:pb-10 sm:pt-24 lg:min-h-[540px] lg:px-8 lg:pb-12 lg:pt-28">
+            <div className="relative z-10 mx-auto flex min-h-[460px] max-w-5xl flex-col items-center justify-center px-4 pb-8 pt-20 text-center sm:min-h-[540px] sm:px-6 sm:pb-10 sm:pt-24 lg:min-h-[620px] lg:px-8 lg:pb-12 lg:pt-28">
 
                 {/* Icon */}
-                <div className="mb-1 text-white sm:mb-2">
+                {/* data-aos-once="false" (delay defaults to 0)  */}
+                <div data-aos="zoom-in" data-aos-once="false" className="mb-1 text-white sm:mb-2">
                     {renderIcon(campaignHeroData.icon)}
                 </div>
 
                 {/* Heading */}
-                <h1 className="max-w-3xl pb-1 text-3xl font-extrabold leading-tight text-white sm:pb-2 sm:text-4xl lg:text-5xl">
+                <h1 data-aos="fade-down" data-aos-once="false" data-aos-delay="150" className="max-w-3xl pb-1 text-3xl font-extrabold leading-tight text-white sm:pb-2 sm:text-4xl lg:text-5xl">
                     {campaignHeroData.title}
                 </h1>
 
                 {/* Subtitle */}
-                <p className="mx-auto max-w-2xl text-base leading-7 text-white/95 sm:text-lg sm:leading-8 lg:max-w-3xl lg:text-xl">
+                <p data-aos="fade-up" ddata-aos-once="false" data-aos-delay="300" className="mx-auto max-w-2xl text-base leading-7 text-white/95 sm:text-lg sm:leading-8 lg:max-w-3xl lg:text-xl">
                     {campaignHeroData.subtitle}
                 </p>
 

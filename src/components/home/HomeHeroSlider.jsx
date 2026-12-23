@@ -4,7 +4,7 @@ import { NavLink } from "react-router-dom";
 import { AppDataContext } from "../../context/AppDataContext";
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { EffectCreative } from "swiper/modules";
+import { Autoplay, EffectCreative } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/effect-creative";
@@ -44,8 +44,8 @@ const HomeHeroSlider = () => {
                     {/* LEFT COLUMN */}
                     <div>
 
-                        {/* Badge (static) — taller Y padding */}
-                        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-sm sm:py-3 sm:text-base">
+                        {/* Badge  */}
+                        <div data-aos="zoom-in" className="mb-8 inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur-sm sm:py-2.5 sm:text-base">
                             <svg
                                 viewBox="0 0 24 24"
                                 fill="none"
@@ -63,7 +63,7 @@ const HomeHeroSlider = () => {
                         <div className="relative min-h-[225px] sm:min-h-[250px] lg:min-h-[280px]">
 
                             <Swiper
-                                modules={[EffectCreative]}
+                                modules={[Autoplay, EffectCreative]}
                                 effect="creative"
                                 creativeEffect={{
                                     prev: {
@@ -76,8 +76,13 @@ const HomeHeroSlider = () => {
                                     },
                                 }}
                                 loop={true}
-                                speed={700}
+                                speed={600}
                                 grabCursor={true}
+                                autoplay={{
+                                    delay: 3000,
+                                    disableOnInteraction: false,
+                                    pauseOnMouseEnter: true,
+                                }}
                                 onSwiper={setSwiperInstance}
                                 onSlideChange={(swiper) =>
                                     setActiveIndex(swiper.realIndex)
@@ -155,13 +160,13 @@ const HomeHeroSlider = () => {
                     {/* RIGHT COLUMN — hidden on mobile */}
                     <div className="hidden justify-center lg:flex lg:justify-end">
 
-                        <div className="relative w-full max-w-[520px] overflow-hidden rounded-2xl shadow-2xl">
+                        <div data-aos="fade-left" className="relative w-full max-w-[520px] overflow-hidden rounded-2xl shadow-2xl">
 
-                            {/* Image — slightly reduced height */}
+                            {/* Image */}
                             <img
                                 src={image}
                                 alt="Hands giving fruit"
-                                className="h-[260px] w-full object-cover sm:h-[300px] lg:h-[360px]"
+                                className="h-[240px] w-full object-cover sm:h-[280px] lg:h-[340px]"
                             />
 
                             <div className="absolute inset-0 bg-gradient-to-t from-[#3B2A26]/45 via-transparent to-transparent" />

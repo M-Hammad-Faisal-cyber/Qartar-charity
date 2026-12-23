@@ -32,7 +32,7 @@ const ContactMap = () => {
       <div className="mx-auto max-w-screen-2xl">
 
         {/* Section Heading */}
-        <div className="mx-auto mb-10 max-w-3xl text-center">
+        <div data-aos="fade-up" className="mx-auto mb-10 max-w-3xl text-center">
 
           {/* Location Label */}
           <div className="mb-4 flex items-center justify-center gap-3">
@@ -60,7 +60,7 @@ const ContactMap = () => {
         </div>
 
         {/* Map Card */}
-        <div className="overflow-hidden rounded-2xl bg-white shadow-lg">
+        <div data-aos="zoom-in" className="overflow-hidden rounded-2xl bg-white shadow-lg">
 
           {/* Google Map */}
           <div className="h-[300px] w-full sm:h-[380px] lg:h-[450px]">

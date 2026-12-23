@@ -10,15 +10,13 @@ const HowItWorks = () => {
     return (
         <div className="w-full">
 
-            {/* ==========================================================
-                SECTION 1 — HOW IT WORKS  (white background)
-               ========================================================== */}
+            {/* SECTION 1 — HOW IT WORKS  (white background) */}
             <section className="w-full bg-[#FFFFFF] px-5 py-14 sm:px-8 sm:py-16 md:py-20 lg:px-12">
                 <div className="mx-auto max-w-5xl">
 
                     {/* Section Heading */}
                     <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
-                        <h2 className="text-2xl font-bold leading-tight text-[#1D2939] sm:text-3xl">
+                        <h2 data-aos="fade-down" className="text-2xl font-bold leading-tight text-[#1D2939] sm:text-3xl">
                             How It Works
                         </h2>
                     </div>
@@ -28,6 +26,8 @@ const HowItWorks = () => {
 
                         {campaignHowItWorksData.map((item) => (
                             <div
+                                data-aos="fade-up"
+                                data-aos-delay="300"
                                 key={item.id}
                                 className="flex min-h-[300px] flex-col items-center justify-center rounded-2xl border border-gray-100 bg-[#F8F9FB] p-7 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md sm:p-9"
                             >
@@ -55,16 +55,14 @@ const HowItWorks = () => {
                 </div>
             </section>
 
-            {/* ==========================================================
-                SECTION 2 — ABOUT OUR CAUSE  (light gray background)
-               ========================================================== */}
+            {/*  SECTION 2 — ABOUT OUR CAUSE  (light gray background) */}
             <section className="w-full bg-[#F9FAFB] px-5 py-14 sm:px-8 sm:py-16 md:py-20 lg:px-12">
                 <div className="mx-auto max-w-6xl">
 
                     <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-12">
 
                         {/* Left — Image (reduced height) */}
-                        <div className="overflow-hidden rounded-2xl shadow-md">
+                        <div data-aos="fade-right" className="overflow-hidden rounded-2xl shadow-md">
                             <img
                                 src={aboutCauseData.image}
                                 alt={aboutCauseData.title}
@@ -73,7 +71,7 @@ const HowItWorks = () => {
                         </div>
 
                         {/* Right — Text */}
-                        <div>
+                        <div data-aos="fade-left">
 
                             {/* Heading */}
                             <h2 className="text-2xl font-bold leading-tight text-[#1D2939] sm:text-3xl">

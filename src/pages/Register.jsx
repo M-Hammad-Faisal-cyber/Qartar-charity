@@ -99,7 +99,7 @@ const Register = () => {
 
         {/* Card Header */}
         <div className="bg-[#F3E8EB] px-4 py-4 text-center sm:py-5">
-          <h1 className="font-serif text-2xl font-bold text-[#111C2D] sm:text-3xl">
+          <h1 data-aos="fade-up" className="font-serif text-2xl font-bold text-[#111C2D] sm:text-3xl">
             Create Hope Today
           </h1>
         </div>
@@ -111,6 +111,7 @@ const Register = () => {
             {/* Full Name */}
             <div>
               <label
+                data-aos="fade-up-left"
                 htmlFor="fullName"
                 className="mb-1 block text-sm font-semibold text-[#111C2D] sm:text-base"
               >
@@ -148,6 +149,7 @@ const Register = () => {
             {/* Email Address */}
             <div>
               <label
+                data-aos="fade-up-left"
                 htmlFor="email"
                 className="mb-1 block text-sm font-semibold text-[#111C2D] sm:text-base"
               >
@@ -182,6 +184,7 @@ const Register = () => {
             {/* Password */}
             <div>
               <label
+                data-aos="fade-up-left"
                 htmlFor="password"
                 className="mb-1 block text-sm font-semibold text-[#111C2D] sm:text-base"
               >
@@ -237,6 +240,7 @@ const Register = () => {
             {/* Confirm Password */}
             <div>
               <label
+                data-aos="fade-up-left"
                 htmlFor="confirmPassword"
                 className="mb-1 block text-sm font-semibold text-[#111C2D] sm:text-base"
               >

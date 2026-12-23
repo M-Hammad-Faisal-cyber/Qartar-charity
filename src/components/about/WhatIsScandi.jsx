@@ -71,7 +71,7 @@ const WhatIsSandi = () => {
                 <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
 
                     {/* Left Content */}
-                    <div className="text-left">
+                    <div data-aos="fade-right" className="text-left">
                         <h2 className="pb-6 text-4xl font-extrabold leading-tight sm:text-5xl lg:text-[2.95rem]">
                             <span className="text-[#543D2E]">
                                 {sandiData.headingPrefix}
@@ -96,7 +96,7 @@ const WhatIsSandi = () => {
                     </div>
 
                     {/* Right Image */}
-                    <div className=" pt-10 flex justify-center lg:justify-end">
+                    <div data-aos="fade-left" className=" pt-10 flex justify-center lg:justify-end">
                         <div className="w-full overflow-hidden border-4 border-[#D9C8C4]  rounded-3xl border border-[#E6D9D2] shadow-xl">
                             <img
                                 src={sandiData.image}
@@ -112,6 +112,7 @@ const WhatIsSandi = () => {
                     {/* getting the nested data inside the ScandiDataobject in the  context api  */}
                     {sandiData.features.map((item) => (
                         <div
+                            data-aos="zoom-in" data-aos-delay="200"
                             key={item.id}
                             className="relative flex min-h-[250px] flex-col items-center justify-center overflow-hidden rounded-2xl px-8 py-12 text-center shadow-md transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:min-h-[270px] sm:px-10 sm:py-14"
                         >

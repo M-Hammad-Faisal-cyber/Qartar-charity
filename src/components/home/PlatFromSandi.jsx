@@ -71,7 +71,7 @@ const PlatFormSandi = () => {
     };
 
     return (
-        <div className="w-full bg-[#F9FAFB]">
+        <div className="w-full bg-[##FAFBFC]">
 
             {/* SECTION 1 — A PLATFORM FOR EVERYONE */}
             <section className="w-full px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">

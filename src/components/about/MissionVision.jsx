@@ -143,7 +143,7 @@ const MissionVision = () => {
                 <div className="mx-auto max-w-7xl">
 
                     {/* Heading */}
-                    <div className="mb-10 text-center">
+                    <div data-aos="fade-up" className="mb-10 text-center">
                         <h2 className="pb-3 text-4xl font-bold leading-tight text-[#8A1538] sm:text-5xl">
                             {missionVisionData.heading}
                         </h2>
@@ -154,7 +154,7 @@ const MissionVision = () => {
                     </div>
 
                     {/* Mission & Vision — 2 white cards */}
-                    <div className="max-w-5xl mx-auto grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12">
+                    <div data-aos="fade-up" data-aos-delay="300" className="max-w-5xl mx-auto grid grid-cols-1 gap-10 md:grid-cols-2 lg:gap-12">
                         {missionVisionData.missionVisionCards.map((item) => (
                             <div
                                 key={item.id}
@@ -175,6 +175,7 @@ const MissionVision = () => {
                     <div className=" mx-auto max-w-6xl  mt-14 mb-12 grid grid-cols-1 gap-8 md:grid-cols-3 lg:mt-18 lg:mb-16 lg:gap-10">
                         {missionVisionData.values.map((item) => (
                             <div
+                                data-aos="fade-up" data-aos-delay="300"
                                 key={item.id}
                                 className={`flex min-h-[240px] flex-col items-center justify-center rounded-2xl bg-gradient-to-br ${item.gradient} px-6 py-8 text-center shadow-md transition duration-600 hover:-translate-y-2 hover:shadow-2xl sm:px-8`}
                             >
@@ -201,7 +202,7 @@ const MissionVision = () => {
 
                     {/* Heading */}
                     <div className="mb-14 text-center sm:mb-16">
-                        <h2 className="text-3xl font-bold leading-tight text-[#8A1538] sm:text-4xl">
+                        <h2 data-aos="fade-down" className="text-3xl font-bold leading-tight text-[#8A1538] sm:text-4xl">
                             {howItWorksData.heading}
                         </h2>
                     </div>
@@ -210,6 +211,7 @@ const MissionVision = () => {
                     <div className="mx-auto max-w-6xl grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
                         {howItWorksData.steps.map((item) => (
                             <div
+                                data-aos="zoom-in" data-aos-delay="200"
                                 key={item.id}
                                 className="flex flex-col items-center text-center"
                             >

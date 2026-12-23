@@ -21,7 +21,7 @@ const ActiveCampaigns = () => {
 
         {/* Section Heading */}
         <div className="mb-7 text-center md:mb-9">
-          <h2 className="text-2xl font-bold leading-tight text-[#1D2939] sm:text-3xl">
+          <h2 data-aos="zoom-out" className="text-2xl font-bold leading-tight text-[#1D2939] sm:text-3xl">
             Active Campaigns
           </h2>
         </div>
@@ -37,6 +37,8 @@ const ActiveCampaigns = () => {
 
             return (
               <div
+                data-aos="fade-up"
+                data-aos-delay = "200"
                 key={item.id}
                 className="flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
               >

@@ -80,7 +80,7 @@ const DonationTransparency = () => {
         <div className="mx-auto max-w-7xl">
 
           {/* Section Heading */}
-          <div className="mt-8 mb-10 text-center sm:mb-10">
+          <div data-aos="fade-up" className="mt-8 mb-10 text-center sm:mb-10">
 
             <span className="inline-flex items-center gap-2 rounded-full bg-[#FCE8F0] px-3 py-2 text-lg font-light text-[#A52655]">
               <span className="text-xl">♡</span>
@@ -106,6 +106,7 @@ const DonationTransparency = () => {
 
             {transparencyData.map((item) => (
               <div
+                data-aos="zoom-in"
                 key={item.id}
                 className="flex h-full flex-col items-center rounded-2xl bg-white px-2 py-8 text-center shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-lg sm:px-3 sm:py-9"
               >

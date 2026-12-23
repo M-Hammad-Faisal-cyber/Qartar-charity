@@ -111,7 +111,7 @@ const OverSightCompliance = () => {
 
             {/* Heading */}
             <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
-                <h2 className="text-3xl font-bold leading-tight text-[#8A1538] sm:text-4xl">
+                <h2 data-aos="fade-down" className="text-3xl font-bold leading-tight text-[#8A1538] sm:text-4xl">
                     Oversight &amp; Compliance
                 </h2>
             </div>
@@ -203,7 +203,7 @@ const OverSightCompliance = () => {
             </div>
 
             {/* Caption below slider */}
-            <div className="mx-auto mt-10 max-w-3xl text-center sm:mt-12">
+            <div data-aos="fade-up"className="mx-auto mt-10 max-w-3xl text-center sm:mt-12">
                 <p className="text-base text-gray-600 sm:text-lg">
                     Ensuring accountability, compliance, and trust at every step.
                 </p>
