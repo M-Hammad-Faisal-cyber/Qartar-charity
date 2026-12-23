@@ -93,3 +93,98 @@
         opacity: 0.55;
     }
 }
+
+
+
+/* ==========================================================
+   Home Hero — Background (burgundy gradient + grid + glow)
+   ========================================================== */
+.home-hero-section {
+    background-color: #6d1b32;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        radial-gradient(circle at 88% 15%, rgba(165, 38, 85, 0.55), transparent 55%),
+        linear-gradient(135deg, #5b1529 0%, #7d1b3d 50%, #8a1538 100%);
+    background-size: 48px 48px, 48px 48px, 100% 100%, 100% 100%;
+}
+
+/* ==========================================================
+   Vertical Content Swiper
+   ========================================================== */
+.home-hero-content-swiper {
+    overflow: hidden;
+}
+
+.home-hero-content-swiper .swiper-slide {
+    height: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+/* ==========================================================
+   Right Image Animations — Rings + Heart
+   ========================================================== */
+@keyframes heroRingPulse {
+    0% {
+        transform: scale(0.88);
+        opacity: 0.35;
+    }
+    50% {
+        transform: scale(1.06);
+        opacity: 0.85;
+    }
+    100% {
+        transform: scale(0.88);
+        opacity: 0.35;
+    }
+}
+
+.hero-ring {
+    animation: heroRingPulse 3.6s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+.hero-ring-1 {
+    animation-delay: 0s;
+}
+
+.hero-ring-2 {
+    animation-delay: 0.45s;
+}
+
+.hero-ring-3 {
+    animation-delay: 0.9s;
+}
+
+@keyframes heroHeartBeat {
+    0%,
+    100% {
+        transform: scale(1);
+    }
+    15% {
+        transform: scale(1.09);
+    }
+    30% {
+        transform: scale(0.97);
+    }
+    45% {
+        transform: scale(1.05);
+    }
+    60% {
+        transform: scale(1);
+    }
+}
+
+.hero-heart {
+    animation: heroHeartBeat 2.6s ease-in-out infinite;
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-ring,
+    .hero-heart {
+        animation: none;
+    }
+}

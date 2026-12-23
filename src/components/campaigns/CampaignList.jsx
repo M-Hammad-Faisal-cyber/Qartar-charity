@@ -3,7 +3,7 @@ import React, { useContext } from "react";
 import { AppDataContext } from "../../context/AppDataContext";
 
 const CampaignsList = () => {
-    const { campaignsData = [] } = useContext(AppDataContext);
+    const { camcampaignsData = [] } = useContext(AppDataContext);
 
     // Format QAR currency
     const formatQAR = (amount) => {
@@ -22,9 +22,9 @@ const CampaignsList = () => {
                 </div>
 
                 {/* Campaigns Grid */}
-                <div className="grid grid-cols-1 items-stretch gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+                <div className="grid grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3 lg:gap-10">
 
-                    {campaignsData.map((item) => {
+                    {camcampaignsData.map((item) => {
                         const progress =
                             item.goal > 0
                                 ? Math.min((item.raised / item.goal) * 100, 100)
@@ -33,7 +33,7 @@ const CampaignsList = () => {
                         return (
                             <div
                                 key={item.id}
-                                className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+                                className="group flex h-full flex-col overflow-hidden rounded-2xl bg-white shadow-md transition-all duration-200 hover:-translate-y-2 hover:scale-[1.03] hover:shadow-xl"
                             >
 
                                 {/* Image + Category Badge */}

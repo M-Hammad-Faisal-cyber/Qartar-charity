@@ -1,12 +1,27 @@
 
 import React, { createContext } from "react";
 
+import HomeHero from "../images/home_images/HomeHero.avif";
+
 import campaignHero from "../images/campaign_images/campaignHero.avif";
 import campainabout from "../images/campaign_images/campaign_about.avif";
 
 import image1 from "../images/slider_images/silder_images2.avif";
 import image2 from "../images/slider_images/slider_images3.avif";
 import image3 from "../images/slider_images/slider_images1.avif";
+
+import camcard1 from "../images/campaign_images/camcard1.avif";
+import camcard2 from "../images/campaign_images/camcard2.avif";
+import camcard3 from "../images/campaign_images/camcard3.avif";
+import camcard4 from "../images/campaign_images/camcard4.avif";
+import camcard5 from "../images/campaign_images/camcard5.avif";
+import camcard6 from "../images/campaign_images/camcard6.avif";
+
+import testimage1 from "../images/campaign_images/test_image1.jpg";
+import testimage2 from "../images/campaign_images/test_image2.jpg";
+import testimage3 from "../images/campaign_images/test_image3.jpg";
+import testimage4 from "../images/campaign_images/test_image4.jpg";
+
 
 // card images 
 import card1 from "../images/card_images/card1.avif";
@@ -35,6 +50,596 @@ const AppDataContext = createContext();
 
 const AppDataProvider = ({ children }) => {
 
+
+    // Home Page — Hero Slider Data
+    const homeHeroSliderData = {
+        badge: "RACA Approved Platform",
+        image: HomeHero,
+        trustItems: [
+            "Integrated with Sandi",
+            "Blockchain Transparency",
+            "Real-time Tracking",
+        ],
+        slides: [
+            {
+                id: 1,
+                titleLine1: "Make a Difference",
+                titleLine2: "in Qatar",
+                subtitle:
+                    "Join thousands of donors helping communities across Qatar through verified, RACA-approved charities.",
+                primaryButton: { text: "View Campaigns", path: "/campaigns" },
+                secondaryButton: { text: "Consultation", path: "/contact" },
+            },
+            {
+                id: 2,
+                titleLine1: "Confidence in every",
+                titleLine2: "contribution",
+                subtitle:
+                    "Every donation is tracked and verified. Complete transparency in real-time reporting and RACA oversight.",
+                primaryButton: { text: "Support a Cause", path: "/donor" },
+                secondaryButton: { text: "Consultation", path: "/contact" },
+            },
+            {
+                id: 3,
+                titleLine1: "Transparent",
+                titleLine2: "Charitable Giving",
+                subtitle:
+                    "Qatar's first transparent donation platform with blockchain tracking from donor to beneficiary.",
+                primaryButton: { text: "Donate Now", path: "/donor" },
+                secondaryButton: { text: "Consultation", path: "/contact" },
+            },
+        ],
+    };
+
+    // Home Page — Trusted by Qatar's Charitable Community Data
+    const trustedCommunityData = {
+        heading: "Trusted by Qatar's Charitable Community",
+        subtitle:
+            "Fully integrated with Sandi for transparent, regulated charitable giving",
+        partnerships: {
+            title: "Official Partnerships",
+            items: [
+                {
+                    id: 1,
+                    short: "RACA",
+                    label: "Regulatory Body",
+                    bg: "bg-[#8A1538]",
+                },
+                {
+                    id: 2,
+                    short: "SANDI",
+                    label: "National Platform",
+                    bg: "bg-[#4A2E2B]",
+                },
+            ],
+        },
+        impact: {
+            title: "Our Impact",
+            stats: [
+                { id: 1, value: "42+", label: "Verified Charities" },
+                { id: 2, value: "12.4M+", label: "Donations Raised" },
+                { id: 3, value: "5,241+", label: "Families Helped" },
+                { id: 4, value: "100%", label: "Compliance" },
+            ],
+        },
+        security: {
+            title: "Security & Trust",
+            items: [
+                { id: 1, icon: "shield-check", label: "Secure" },
+                { id: 2, icon: "shield-verified", label: "Verified" },
+                { id: 3, icon: "bolt", label: "Transparent" },
+                { id: 4, icon: "check", label: "Compliant" },
+            ],
+        },
+        footer: {
+            complianceText: "100% compliant with Qatari charitable regulations",
+            badges: [
+                { id: 1, type: "ssl", label: "Secure Encryption" },
+                { id: 2, type: "blockchain", label: "Blockchain Verified" },
+            ],
+        },
+    };
+
+
+    // Home Page — Donation Impact Data
+    const donationImpactData = {
+        badge: "Transparent Process",
+        heading: "How Your Donation Makes an Impact",
+        subtitle:
+            "Our platform ensures complete transparency from donation to distribution, with full integration to Qatar's Sandi system",
+        steps: [
+            {
+                id: 1,
+                number: 1,
+                icon: "search",
+                title: "Choose a Verified Campaign",
+                description:
+                    "Browse RACA-approved campaigns from trusted charities in Qatar",
+                bg: "bg-[#7B1E3C]",
+            },
+            {
+                id: 2,
+                number: 2,
+                icon: "card",
+                title: "Donate Securely",
+                description:
+                    "Give easily via card, bank transfer, or digital wallet with encryption",
+                bg: "bg-[#4A2E2B]",
+            },
+            {
+                id: 3,
+                number: 3,
+                icon: "shield-check",
+                title: "Track Your Impact",
+                description:
+                    "Receive real-time updates on how your donation is being used",
+                bg: "bg-[#7B1E3C]",
+            },
+        ],
+        transparency: {
+            title: "Complete Transparency with Sandi Integration",
+            description:
+                "Our platform uses blockchain technology to create an immutable record of every transaction, ensuring complete transparency from donor to beneficiary while integrating with Qatar's national Sandi platform.",
+            bullets: [
+                "Integrated with Sandi to prevent duplicate aid distribution",
+                "RACA approved and monitored campaigns with full oversight",
+                "Regular impact reports with photos, videos, and beneficiary stories",
+                "Blockchain-verified transaction records for complete auditability",
+            ],
+            highlightCard: {
+                value: "100%",
+                title: "Transparent Donation Tracking",
+                subtitle: "From donor to beneficiary",
+            },
+        },
+        cta: {
+            buttonText: "Start Donating Now",
+            buttonPath: "/donor",
+            disclaimer:
+                "All donations are processed securely and are tax-deductible in Qatar",
+        },
+    };
+
+    // Home Page — Verified Campaigns Data
+    const verifiedCampaignsData = {
+        badge: "Verified Campaigns",
+        heading: "Make a Difference Today",
+        subtitle:
+            "Support RACA-approved campaigns from trusted charities in Qatar. All campaigns are integrated with Sandi for transparent impact.",
+        footnote: "Integrated with Sandi to prevent duplication",
+        cards: [
+            {
+                id: 1,
+                image: card1,
+                category: "Health",
+                categoryBg: "bg-[#FCE4E9]",
+                categoryText: "text-[#A52655]",
+                org: "Qatar Red Crescent",
+                title: "Medical Support for Families",
+                description:
+                    "Provide essential medical care and medication for low-income families across Qatar",
+                raised: 450000,
+                goal: 750000,
+                donatePath: "/donor",
+            },
+            {
+                id: 2,
+                image: card2,
+                category: "Education",
+                categoryBg: "bg-[#E5EEFB]",
+                categoryText: "text-[#3A6EA5]",
+                org: "Education Above All",
+                title: "Digital Learning for Students",
+                description:
+                    "Supply tablets and internet access for students in need to continue their education",
+                raised: 285000,
+                goal: 500000,
+                donatePath: "/donor",
+            },
+            {
+                id: 3,
+                image: card3,
+                category: "Relief",
+                categoryBg: "bg-[#FBF0D9]",
+                categoryText: "text-[#8A6D1F]",
+                org: "Qatar Charity",
+                title: "Winter Aid Package Distribution",
+                description:
+                    "Provide warm clothing, blankets and heating equipment for families during winter months",
+                raised: 620000,
+                goal: 800000,
+                donatePath: "/donor",
+            },
+        ],
+        cta: {
+            buttonText: "View All Campaigns",
+            buttonPath: "/campaigns",
+            disclaimer: "All campaigns are RACA-approved and Sandi-integrated",
+        },
+    };
+
+
+    // Home Page — A Platform for Everyone + Seamless Sandi Integration Data
+    const platformSandiData = {
+        stakeholders: {
+            headingPrefix: "A Platform for ",
+            headingHighlight: "Everyone",
+            subtitle:
+                "Designed to serve all stakeholders in Qatar's charitable ecosystem with transparency and efficiency",
+            cards: [
+                {
+                    id: 1,
+                    icon: "donors",
+                    title: "Donors",
+                    description:
+                        "Individuals and corporates united to make a difference.",
+                    bullets: [
+                        "Give with confidence through transparent tracking",
+                        "Flexible payment options: bank transfer, QR code",
+                        "Receive instant confirmations and real-time impact updates",
+                        "Choose from health, education, relief campaigns",
+                    ],
+                    buttonText: "Start Donating",
+                    buttonPath: "/donor",
+                },
+                {
+                    id: 2,
+                    icon: "charities",
+                    title: "Charities",
+                    description:
+                        "Organizations managing campaigns and donations",
+                    bullets: [
+                        "Create and manage donation campaigns efficiently",
+                        "Upload legal documents and licenses for verification",
+                        "Track donations and distribution to beneficiaries",
+                        "Generate automated reports for RACA compliance",
+                    ],
+                    buttonText: "Register Your Charity",
+                    buttonPath: "/contact",
+                },
+                {
+                    id: 3,
+                    icon: "authority",
+                    title: "Authority (RACA)",
+                    description:
+                        "Regulatory body with oversight and compliance tools",
+                    bullets: [
+                        "Approve or reject charity campaigns",
+                        "View all donations and campaigns in real-time",
+                        "Receive automated compliance and financial reports",
+                        "Track performance through KPI dashboards",
+                    ],
+                    buttonText: "Learn About Oversight",
+                    buttonPath: "/about",
+                },
+            ],
+        },
+        sandi: {
+            badge: "Integrated Solution",
+            heading: "Seamless Sandi Integration",
+            description:
+                "Our platform integrates directly with Qatar's national Sandi platform to ensure coordinated aid distribution and prevention of duplicate assistance.",
+            bullets: [
+                "Sync beneficiary data to prevent duplicate assistance",
+                "Unified database combining Sandi and our platform",
+                "Full visibility of all aid distribution in Qatar",
+            ],
+            highlight: {
+                value: "100%",
+                title: "Coordination Efficiency",
+                subtitle: "No duplicate assistance",
+            },
+        },
+    };
+
+
+    // Home Page — Transforming Charitable Giving Stats
+    const transformingData = {
+        badge: "Qatar's Premier Charity Platform",
+        heading: "Transforming Charitable Giving in Qatar",
+        subtitle:
+            "A comprehensive digital platform integrating with Sandi to bring transparency, efficiency, and trust to charitable donations across Qatar.",
+        stats: [
+            {
+                id: 1,
+                value: "2.5M+",
+                label: "Donations Processed",
+                sublabel: "+15% this month",
+            },
+            {
+                id: 2,
+                value: "150+",
+                label: "Charities Registered",
+                sublabel: "Across Qatar",
+            },
+            {
+                id: 3,
+                value: "98%",
+                label: "Donor Satisfaction",
+                sublabel: "Based on 10k+ reviews",
+            },
+            {
+                id: 4,
+                value: "100%",
+                label: "Regulatory Compliance",
+                sublabel: "Zero violations",
+            },
+        ],
+    };
+
+    // Home Page — Platform Features Data
+    const platformFeaturesData = {
+        heading: "Platform Features",
+        subtitle:
+            "Advanced capabilities designed for all stakeholders in the charitable ecosystem",
+        categories: [
+            "All Features",
+            "Transparency",
+            "Security & Compliance",
+            "Sandi Integration",
+            "Management",
+            "Accessibility",
+        ],
+        features: [
+            {
+                id: 1,
+                icon: "chart-bars",
+                title: "Real-time Tracking",
+                description:
+                    "Follow your donation from start to finish with complete transparency.",
+                category: "Transparency",
+            },
+            {
+                id: 2,
+                icon: "arrows",
+                title: "Sandi Integration",
+                description:
+                    "Seamless coordination with Qatar's national assistance platform to prevent duplication.",
+                category: "Sandi Integration",
+            },
+            {
+                id: 3,
+                icon: "shield-check",
+                title: "Blockchain Security",
+                description:
+                    "Tamper-proof records of all transactions ensuring complete transparency.",
+                category: "Security & Compliance",
+            },
+            {
+                id: 4,
+                icon: "phone",
+                title: "Multi-platform Access",
+                description:
+                    "Web and mobile apps available in both Arabic and English.",
+                category: "Accessibility",
+            },
+            {
+                id: 5,
+                icon: "shield-check",
+                title: "AML & Fraud Detection",
+                description:
+                    "Advanced algorithms to detect and prevent suspicious activities.",
+                category: "Security & Compliance",
+            },
+            {
+                id: 6,
+                icon: "file-chart",
+                title: "Automated Reporting",
+                description:
+                    "Generate compliance and financial reports with a single click.",
+                category: "Management",
+            },
+            {
+                id: 7,
+                icon: "dashboard",
+                title: "KPI Dashboards",
+                description:
+                    "Monitor performance metrics for charities and campaigns.",
+                category: "Management",
+            },
+            {
+                id: 8,
+                icon: "credit-card",
+                title: "Multi-payment Options",
+                description:
+                    "Credit cards, bank transfers, QR codes, and digital wallets.",
+                category: "Accessibility",
+            },
+        ],
+    };
+
+
+    // Home Page — What Our Users Say + Join CTA Data
+    const usersSayData = {
+        heading: "What Our Users Say",
+        subtitle: "Hear from stakeholders across the charitable ecosystem",
+        testimonials: [
+            {
+                id: 1,
+                image: testimage2,
+                name: "Ahmed Al-Thani",
+                role: "Regular Donor",
+                quote:
+                    "As a donor, I can now see exactly where my contribution goes, which makes me more confident in giving.",
+            },
+            {
+                id: 2,
+                image: testimage1,
+                name: "Fatima Al-Attiyah",
+                role: "Charity Administrator",
+                quote:
+                    "The Sandi integration has eliminated duplicate aid distribution, making our operations much more efficient.",
+            },
+            {
+                id: 3,
+                image: testimage4,
+                name: "Khalid Al-Sulaiti",
+                role: "RACA Official",
+                quote:
+                    "The compliance tools give us complete oversight while reducing our administrative workload significantly.",
+            },
+        ],
+        cta: {
+            heading: "Join Qatar's Trusted Charity Platform",
+            primaryButton: {
+                text: "Register Your Charity",
+                path: "/contact",
+            },
+            secondaryButton: {
+                text: "Make a Donation",
+                path: "/donor",
+            },
+        },
+    };
+
+
+    // FAQ Page / Section Data
+    const faqData = {
+        heading: "Frequently Asked Questions",
+        subtitle:
+            "Find answers to common questions about Qatar's premier charity management platform",
+        categories: [
+            {
+                id: "general",
+                label: "General Questions",
+                icon: "📋",
+                questions: [
+                    {
+                        id: 1,
+                        question: "What is the Qatar Charity Platform?",
+                        answer:
+                            "The Qatar Charity Platform is a comprehensive digital system for managing, monitoring, and regulating charitable donations and campaigns in Qatar. It integrates with the Sandi platform to ensure transparency, compliance, and efficient distribution of aid.",
+                    },
+                    {
+                        id: 2,
+                        question: "How does the platform ensure transparency?",
+                        answer:
+                            "We use blockchain technology to create tamper-proof records of all transactions. Donors can track their contributions in real-time from donation to distribution, with proof of spending provided by charities.",
+                    },
+                    {
+                        id: 3,
+                        question: "Is my personal information secure?",
+                        answer:
+                            "Yes, we employ bank-level security measures including encryption, secure servers, and compliance with Qatar data protection regulations. Your information is never shared without your consent.",
+                    },
+                    {
+                        id: 4,
+                        question: "What languages are supported?",
+                        answer:
+                            "The platform is fully available in both Arabic and English, with plans to add more languages in the future based on user needs.",
+                    },
+                ],
+            },
+            {
+                id: "donors",
+                label: "For Donors",
+                icon: "🤲",
+                questions: [
+                    {
+                        id: 1,
+                        question: "How can I make a donation?",
+                        answer:
+                            "You can donate securely through our platform using credit card, bank transfer, QR code, or digital wallet. Simply choose a verified campaign, select an amount, and complete the payment.",
+                    },
+                    {
+                        id: 2,
+                        question: "Will I receive a receipt for my donation?",
+                        answer:
+                            "Yes, an official digital receipt is generated immediately after your donation and sent to your registered email. You can also download it from your donor dashboard at any time.",
+                    },
+                    {
+                        id: 3,
+                        question: "How can I track the impact of my donation?",
+                        answer:
+                            "Your donor dashboard shows real-time updates from the charity, including distribution reports, photos, and beneficiary impact stories linked to your contribution.",
+                    },
+                    {
+                        id: 4,
+                        question: "Can I set up recurring donations?",
+                        answer:
+                            "Yes, you can schedule weekly, monthly, or custom recurring donations from your account settings and pause or modify them at any time.",
+                    },
+                    {
+                        id: 5,
+                        question: "Are there any fees for donating?",
+                        answer:
+                            "There are no platform fees charged to donors. Standard payment processor fees may apply depending on your payment method.",
+                    },
+                ],
+            },
+            {
+                id: "charities",
+                label: "For Charities",
+                icon: "🏛️",
+                questions: [
+                    {
+                        id: 1,
+                        question: "How can my organization register on the platform?",
+                        answer:
+                            "Submit your organization's official registration documents, licenses, and RACA approval through the charity registration form. Our compliance team reviews applications within a few business days.",
+                    },
+                    {
+                        id: 2,
+                        question: "What are the reporting requirements?",
+                        answer:
+                            "Charities must provide regular progress updates, spending breakdowns, and distribution evidence for each active campaign to maintain RACA compliance and platform verification.",
+                    },
+                    {
+                        id: 3,
+                        question: "How does the Sandi integration work?",
+                        answer:
+                            "Our platform syncs beneficiary and aid distribution records directly with Qatar's national Sandi system to prevent duplicate aid and ensure coordinated charitable support.",
+                    },
+                    {
+                        id: 4,
+                        question: "What support is available for charity administrators?",
+                        answer:
+                            "Charity administrators get access to onboarding guides, dedicated account managers, automated compliance reporting tools, and 24/7 technical support.",
+                    },
+                ],
+            },
+            {
+                id: "technical",
+                label: "Technical Support",
+                icon: "🔧",
+                questions: [
+                    {
+                        id: 1,
+                        question: "What browsers are supported?",
+                        answer:
+                            "The platform supports all modern browsers including Chrome, Firefox, Safari, and Microsoft Edge on both desktop and mobile devices.",
+                    },
+                    {
+                        id: 2,
+                        question: "Is there a mobile app available?",
+                        answer:
+                            "Yes, native mobile applications are available for iOS and Android, offering full donation, tracking, and reporting capabilities on the go.",
+                    },
+                    {
+                        id: 3,
+                        question: "What if I encounter technical issues?",
+                        answer:
+                            "Contact our technical support team via the Contact page or support center. We aim to respond to all critical issues within 24 hours.",
+                    },
+                    {
+                        id: 4,
+                        question: "How often is the platform updated?",
+                        answer:
+                            "We release security and feature updates on a regular schedule, with continuous backend monitoring to ensure maximum uptime and reliability.",
+                    },
+                ],
+            },
+        ],
+        cta: {
+            heading: "Still have questions?",
+            subtitle:
+                "Our support team is ready to help you with any additional questions you might have about the platform.",
+            buttonText: "Contact Support",
+            buttonPath: "/contact",
+        },
+    };
+
+
     // Home Page Slider Data
     const sliderData = [
         {
@@ -60,10 +665,6 @@ const AppDataProvider = ({ children }) => {
         },
     ];
 
-    // Campaigns Page Data
-    const campaignsData = [
-        // Add your campaign objects here
-    ];
 
     // Campaign Page Hero Data
     const campaignHeroData = {
@@ -115,7 +716,7 @@ const AppDataProvider = ({ children }) => {
     const camcampaignsData = [
         {
             id: 1,
-            image: campaignMedical,
+            image: camcard1,
             category: "Health",
             title: "Medical Aid for Children",
             description:
@@ -127,7 +728,7 @@ const AppDataProvider = ({ children }) => {
         },
         {
             id: 2,
-            image: campaignEducation,
+            image: camcard2,
             category: "Education",
             title: "Education for All",
             description:
@@ -139,7 +740,7 @@ const AppDataProvider = ({ children }) => {
         },
         {
             id: 3,
-            image: campaignRelief,
+            image: camcard3,
             category: "Relief",
             title: "Flood Relief Fund",
             description:
@@ -151,7 +752,7 @@ const AppDataProvider = ({ children }) => {
         },
         {
             id: 4,
-            image: campaignFood,
+            image: camcard4,
             category: "Hunger",
             title: "Food for Families",
             description:
@@ -163,7 +764,7 @@ const AppDataProvider = ({ children }) => {
         },
         {
             id: 5,
-            image: campaignWater,
+            image: camcard5,
             category: "Environment",
             title: "Clean Water Project",
             description:
@@ -175,7 +776,7 @@ const AppDataProvider = ({ children }) => {
         },
         {
             id: 6,
-            image: campaignHunger,
+            image: camcard6,
             category: "Food & Nutrition",
             title: "Hunger Free Drive",
             description:
@@ -186,6 +787,43 @@ const AppDataProvider = ({ children }) => {
             endDate: "2/28/2024",
         },
     ];
+
+
+    // What People Say — Testimonials Data
+    const testimonialsData = [
+        {
+            id: 1,
+            image: testimage1,
+            quote:
+                "Supporting campaigns here has been an amazing experience. I can actually see the change my donation makes.",
+            name: "Sarah Johnson",
+            role: "Donor",
+        },
+        {
+            id: 2,
+            image: testimage2,
+            quote:
+                "Being a volunteer taught me the value of community support. This platform has transformed countless lives.",
+            name: "David Martinez",
+            role: "Volunteer",
+        },
+        {
+            id: 3,
+            image: testimage3,
+            quote:
+                "Thanks to the donors, my village received clean water. This has truly changed our daily lives for the better.",
+            name: "Aisha Khan",
+            role: "Beneficiary",
+        },
+    ];
+
+    // Be Part of the Change Today — CTA Data
+    const changeCtaData = {
+        title: "Be Part of the Change Today",
+        subtitle:
+            "Your contribution can bring hope to communities in need. Start supporting a campaign now and help us create a better tomorrow.",
+        buttonText: "Donate Now",
+    };
 
     // About Page Data
 
@@ -645,11 +1283,20 @@ const AppDataProvider = ({ children }) => {
         <AppDataContext.Provider
             value={{
                 sliderData,
-                campaignsData,
+                homeHeroSliderData,
+                trustedCommunityData,
+                donationImpactData,
+                verifiedCampaignsData,
+                platformSandiData,
+                transformingData,
+                platformFeaturesData,
+                usersSayData,
+                faqData ,
                 campaignHeroData,
                 campaignHowItWorksData,
-                camcampaignsData ,
-                aboutCauseData,
+                camcampaignsData,
+                testimonialsData,
+                changeCtaData, aboutCauseData,
                 aboutHeroData,
                 whoWeAreData,
                 missionData,
