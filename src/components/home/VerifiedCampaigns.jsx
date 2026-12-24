@@ -18,7 +18,7 @@ const VerifiedCampaigns = () => {
             <div className="mx-auto max-w-7xl">
 
                 {/* HEADER */}
-                <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
+                <div data-aos="fade-up" className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
 
                     {/* Badge */}
                     <span className="inline-flex items-center gap-2 rounded-full bg-[#FCE8F0] px-4 py-1.5 text-sm font-semibold text-[#8A1538]">
@@ -50,12 +50,10 @@ const VerifiedCampaigns = () => {
                     </p>
                 </div>
 
-                {/* ==========================================================
-                    CAMPAIGN CARDS
-                   ========================================================== */}
+                {/* CAMPAIGN CARDS */}
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
 
-                    {cards.map((item) => {
+                    {cards.map((item, idx) => {
                         const percent =
                             item.goal > 0
                                 ? Math.min(
@@ -66,6 +64,8 @@ const VerifiedCampaigns = () => {
 
                         return (
                             <div
+                                data-aos="zoom-in"
+                                data-aos-delay={idx * 100}
                                 key={item.id}
                                 className="group flex h-full flex-col overflow-hidden rounded-2xl bg-[#FDF5F2] shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
                             >
@@ -142,7 +142,10 @@ const VerifiedCampaigns = () => {
                                             aria-valuemax={100}
                                         >
                                             <div
-                                                className="h-full rounded-full bg-gradient-to-r from-[#8A1538] to-[#B13B4A] transition-all duration-500"
+                                                data-aos="fade-right"
+                                                data-aos-delay="1000"
+                                                data-aos-duration="900"
+                                                className="h-full rounded-full bg-gradient-to-r from-[#8A1538] to-[#B13B4A]"
                                                 style={{ width: `${percent}%` }}
                                             />
                                         </div>
@@ -197,10 +200,8 @@ const VerifiedCampaigns = () => {
 
                 </div>
 
-                {/* ==========================================================
-                    BOTTOM CTA
-                   ========================================================== */}
-                <div className="mt-10 flex flex-col items-center sm:mt-12">
+                {/* BOTTOM CTA  */}
+                <div data-aos="fade-up" className="mt-10 flex flex-col items-center sm:mt-12">
 
                     <NavLink
                         to={cta.buttonPath}

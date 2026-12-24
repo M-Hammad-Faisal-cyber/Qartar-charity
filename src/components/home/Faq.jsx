@@ -1,5 +1,6 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import { NavLink } from "react-router-dom";
+import AOS from "aos";
 
 import { AppDataContext } from "../../context/AppDataContext";
 
@@ -10,8 +11,12 @@ const Faq = () => {
     const [activeCategory, setActiveCategory] = useState("general");
 
     // Open accordion IDs (allows multiple items open simultaneously)
-    // Default: first question of General Questions is open
     const [openIds, setOpenIds] = useState({ 1: true });
+
+    // Re-scan AOS whenever the visible questions list changes
+    useEffect(() => {
+        AOS.refreshHard();
+    }, [activeCategory]);
 
     if (!faqData) return null;
 
@@ -22,7 +27,6 @@ const Faq = () => {
 
     const handleCategoryChange = (categoryId) => {
         setActiveCategory(categoryId);
-        // Reset open state when switching tabs (first item closed by default)
         setOpenIds({});
     };
 
@@ -38,7 +42,7 @@ const Faq = () => {
             <div className="mx-auto max-w-6xl">
 
                 {/* HEADER */}
-                <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
+                <div data-aos="fade-up" className="mx-auto mb-10 max-w3xl text-center sm:mb-12">
 
                     {/* Question Mark Icon */}
                     <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#8A1538] to-[#A52655] shadow-md">
@@ -57,20 +61,21 @@ const Faq = () => {
                         </svg>
                     </div>
 
-                    {/* Heading */}
                     <h2 className="text-3xl font-bold leading-normal text-[#1D2939] sm:text-4xl lg:text-5xl">
                         {heading}
                     </h2>
 
-                    {/* Subtitle */}
                     <p className="mx-auto mt-3 max-w-3xl text-lg leading-7 text-gray-600 sm:text-xl sm:leading-8">
                         {subtitle}
                     </p>
                 </div>
 
-                {/*  CATEGORY TABS */}
-                <div className="mb-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
-
+                {/* CATEGORY TABS */}
+                <div
+                    data-aos="fade-up"
+                    data-aos-delay="150"
+                    className="mb-10 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
+                >
                     {categories.map((cat) => {
                         const isActive = cat.id === activeCategory;
 
@@ -92,14 +97,15 @@ const Faq = () => {
                             </button>
                         );
                     })}
-
                 </div>
 
                 {/* ACCORDION CONTAINER */}
-                <div className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md">
-
+                <div
+                    data-aos="fade-up"
+                    data-aos-delay="300"
+                    className="mx-auto max-w-6xl overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-md"
+                >
                     <div className="divide-y divide-gray-100">
-
                         {currentCategory.questions.map((item) => {
                             const isOpen = !!openIds[item.id];
 
@@ -110,8 +116,6 @@ const Faq = () => {
                                         isOpen ? "bg-[#F8F9FB]" : "bg-white"
                                     }`}
                                 >
-
-                                    {/* Question Row */}
                                     <button
                                         type="button"
                                         onClick={() => toggleQuestion(item.id)}
@@ -128,7 +132,6 @@ const Faq = () => {
                                             {item.question}
                                         </span>
 
-                                        {/* Chevron circle */}
                                         <span
                                             className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-all duration-300 ${
                                                 isOpen
@@ -152,7 +155,6 @@ const Faq = () => {
                                         </span>
                                     </button>
 
-                                    {/* Answer */}
                                     {isOpen && (
                                         <div className="px-6 pb-6 sm:px-8 sm:pb-7">
                                             <p className="text-sm leading-7 text-gray-600 sm:text-base sm:leading-8">
@@ -160,26 +162,23 @@ const Faq = () => {
                                             </p>
                                         </div>
                                     )}
-
                                 </div>
                             );
                         })}
-
                     </div>
-
                 </div>
 
-                {/*  BOTTOM CTA BANNER */}
-                <div className="mx-auto mt-12 max-w-6xl sm:mt-14">
-
+                {/* BOTTOM CTA BANNER */}
+                <div
+                    data-aos="fade-up"
+                    data-aos-delay="450"
+                    className="mx-auto mt-12 max-w-6xl sm:mt-14"
+                >
                     <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-[#8A1538] via-[#9E2147] to-[#B32D5B] px-6 py-10 text-center text-white shadow-lg sm:px-10 sm:py-12">
-
-                        {/* Decorative circles */}
                         <div className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-white/10" />
                         <div className="pointer-events-none absolute -bottom-8 -left-8 h-24 w-24 rounded-full bg-white/10" />
 
                         <div className="relative z-10">
-
                             <h2 className="text-2xl font-bold leading-tight text-white sm:text-3xl">
                                 {cta.heading}
                             </h2>
@@ -196,11 +195,8 @@ const Faq = () => {
                                     {cta.buttonText}
                                 </NavLink>
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
 
             </div>

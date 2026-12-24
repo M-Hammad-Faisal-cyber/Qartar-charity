@@ -141,15 +141,13 @@ const DonationImpact = () => {
 
                 </div>
 
-                {/* ==========================================================
-    SECTION 2 — COMPLETE TRANSPARENCY CARD
-   ========================================================== */}
+                {/* SECTION 2 — COMPLETE TRANSPARENCY CARD */}
                 <div className="-mx-0 mt-10 border-amber-200 rounded-2xl bg-white p-5 shadow-md sm:-mx-2 sm:mt-12 sm:p-8 lg:-mx-4 lg:p-10">
 
-                    <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.7fr_1fr] lg:gap-9">
+                    <div data-aos="fade-up" className="grid grid-cols-1 items-center gap-6 lg:grid-cols-[1.7fr_1fr] lg:gap-9">
 
                         {/* Left — Text + Bullets */}
-                        <div>
+                        <div data-aos="fade-up" data-aos-delay="200" >
 
                             <h3 className="text-2xl font-bold leading-tight text-[#4A2E2B] sm:text-3xl">
                                 {transparency.title}
@@ -164,6 +162,7 @@ const DonationImpact = () => {
 
                                 {transparency.bullets.map((bullet, idx) => (
                                     <li
+                                        data-aos="fade-right" data-aos-delay="400"
                                         key={idx}
                                         className="flex items-start gap-2.5"
                                     >
@@ -195,7 +194,7 @@ const DonationImpact = () => {
                         </div>
 
                         {/* Right — 100% Highlight Card */}
-                        <div className="flex justify-center lg:justify-end pr-6">
+                        <div data-aos="fade-up" data-aos-delay="200" className="flex justify-center lg:justify-end pr-6">
 
                             <div className="flex h-full min-h-[260px] w-full max-w-[280px] flex-col items-center justify-center rounded-2xl bg-gradient-to-br from-[#7B1E3C] via-[#6B2034] to-[#4A2E2B] p-8 text-center text-white shadow-lg">
 

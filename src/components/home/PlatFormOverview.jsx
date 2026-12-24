@@ -144,15 +144,12 @@ const PlatFormOverview = () => {
     return (
         <div className="w-full mt-20">
 
-            {/* ==========================================================
-                SECTION 1 — TRANSFORMING CHARITABLE GIVING
-                (full-width pink gradient band + closed top gap)
-               ========================================================== */}
+            {/* SECTION 1 — TRANSFORMING CHARITABLE GIVING */}
             <section className="-mt-14 w-full bg-gradient-to-b from-[#F3E4E5] via-[#F6EFED] to-[#F8F5F2] px-4 pt-14 pb-10 sm:-mt-16 sm:px-6 sm:pt-16 sm:pb-12 lg:-mt-20 lg:px-8 lg:pt-20 lg:pb-14">
                 <div className="mx-auto max-w-7xl">
 
                     {/* Heading Block */}
-                    <div className="mx-auto max-w-6xl text-center">
+                    <div data-aos="fade-up" className="mx-auto max-w-6xl text-center">
 
                         {/* Badge */}
                         <span className="inline-flex items-center rounded-full bg-[#F8E2E6] px-4 py-1.5 text-xs font-semibold text-[#8A1538] sm:text-sm">
@@ -175,6 +172,8 @@ const PlatFormOverview = () => {
 
                         {transformingData.stats.map((stat) => (
                             <div
+                                data-aos="fade-right"
+                                data-aos-delay="200"
                                 key={stat.id}
                                 className="flex flex-col items-center rounded-2xl border border-gray-100 bg-white px-8 py-5 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
                             >
@@ -197,12 +196,12 @@ const PlatFormOverview = () => {
                 </div>
             </section>
 
-            {/*  SECTION 2 — PLATFORM FEATURES (FILTERABLE) */}
+            {/*  SECTION 2 — PLATFORM FEATURES  */}
             <section className="w-full bg-[#F8F5F2] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
                 <div className="mx-auto max-w-7xl">
 
                     {/* Heading */}
-                    <div className="mx-auto mb-6 max-w-3xl text-center sm:mb-10">
+                    <div data-aos="fade-down" className="mx-auto mb-6 max-w-3xl text-center sm:mb-10">
                         <h2 className="text-xl font-bold leading-tight text-[#1D2939] sm:text-2xl lg:text-3xl">
                             {platformFeaturesData.heading}
                         </h2>
@@ -213,7 +212,7 @@ const PlatFormOverview = () => {
                     </div>
 
                     {/* Category Filter Pills */}
-                    <div className="mb-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
+                    <div data-aos="zoom-in" className="mb-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                         {platformFeaturesData.categories.map((category) => {
                             const isActive = activeCategory === category;
 
@@ -239,6 +238,8 @@ const PlatFormOverview = () => {
 
                         {filteredFeatures.map((feature) => (
                             <div
+                                data-aos="fade-up-right"
+                                data-aos-delay="200"
                                 key={feature.id}
                                 className="flex flex-col items-center rounded-2xl border border-gray-100 bg-white px-6 py-4 text-center shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:px-7 py-5"
                             >

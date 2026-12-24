@@ -81,7 +81,7 @@ const PlatFormSandi = () => {
                     <span className="mx-auto mb-2 block h-1 w-30 rounded-full bg-[#8A1538]" />
 
                     {/* Heading */}
-                    <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
+                    <div data-aos="fade-up" className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
                         <h2 className="text-3xl  font-bold leading-normal sm:text-4xl lg:text-5xl">
                             <span className="text-[#1D2939]">
                                 {stakeholders.headingPrefix}
@@ -101,6 +101,7 @@ const PlatFormSandi = () => {
 
                         {stakeholders.cards.map((card) => (
                             <div
+                                data-aos="fade-up"
                                 key={card.id}
                                 className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl sm:p-8"
                             >
@@ -134,6 +135,8 @@ const PlatFormSandi = () => {
                                 <ul className="mt-5 space-y-3">
                                     {card.bullets.map((bullet, idx) => (
                                         <li
+                                            data-aos="fade-right"
+                                            data-aos-delay="200"
                                             key={idx}
                                             className="flex items-start gap-3"
                                         >
@@ -176,9 +179,7 @@ const PlatFormSandi = () => {
                 </div>
             </section>
 
-            {/* ==========================================================
-                SECTION 2 — SEAMLESS SANDI INTEGRATION
-               ========================================================== */}
+            {/* SECTION 2 — SEAMLESS SANDI INTEGRATION */}
             <section className="w-full px-4 pb-14 sm:px-6 sm:pb-16 lg:px-8 lg:pb-20">
                 <div className="mx-auto max-w-7xl">
 
@@ -192,13 +193,13 @@ const PlatFormSandi = () => {
                         }}
                     >
 
-                        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
+                        <div data-aos="fade-up" className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
 
                             {/* LEFT — Text content */}
                             <div>
 
                                 {/* Badge */}
-                                <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-white backdrop-blur-sm">
+                                <span data-aos="fade-in" className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-sm font-semibold text-white backdrop-blur-sm">
                                     <svg
                                         viewBox="0 0 24 24"
                                         fill="none"
@@ -214,12 +215,12 @@ const PlatFormSandi = () => {
                                 </span>
 
                                 {/* Heading */}
-                                <h2 className="mt-4 text-xl font-bold leading-tight text-white sm:text-2xl lg:text-3xl">
+                                <h2 data-aos="fade-up" className="mt-4 text-xl font-bold leading-tight text-white sm:text-2xl lg:text-3xl">
                                     {sandi.heading}
                                 </h2>
 
                                 {/* Paragraph */}
-                                <p className="mt-4 max-w-2xl text-sm leading-7 text-white/90 sm:text-base sm:leading-8">
+                                <p data-aos="fade-up" className="mt-4 max-w-2xl text-sm leading-7 text-white/90 sm:text-base sm:leading-8">
                                     {sandi.description}
                                 </p>
 
@@ -227,6 +228,8 @@ const PlatFormSandi = () => {
                                 <ul className="mt-6 space-y-3.5">
                                     {sandi.bullets.map((bullet, idx) => (
                                         <li
+                                            data-aos="fade-right"
+                                            data-aos-delay="200"
                                             key={idx}
                                             className="flex items-start gap-3"
                                         >
@@ -254,7 +257,7 @@ const PlatFormSandi = () => {
                             </div>
 
                             {/* RIGHT — 100% glass card */}
-                            <div className="flex justify-center lg:justify-end pr-10">
+                            <div className="flex justify-center pr-10 lg:justify-end">
 
                                 <div className="w-full max-w-[280px] rounded-2xl border border-white/20 bg-white/10 p-6 text-center shadow-lg backdrop-blur-sm sm:p-8">
 
@@ -275,7 +278,12 @@ const PlatFormSandi = () => {
 
                                     {/* Progress bar */}
                                     <div className="mt-5 h-2 w-full overflow-hidden rounded-full bg-white/25">
-                                        <div className="h-full w-full rounded-full bg-white" />
+                                        <div
+                                            data-aos="fade-right"
+                                            data-aos-delay="1200"
+                                            data-aos-duration="900"
+                                            className="h-full w-full rounded-full bg-white"
+                                        />
                                     </div>
 
                                 </div>
