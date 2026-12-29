@@ -9,6 +9,7 @@ const Footer = () => {
   const [email, setEmail] = useState("");
 
   const {
+    footerData,
     quickLinks,
     resources,
     footerLinks,
@@ -41,21 +42,19 @@ const Footer = () => {
             </div>
 
             <h2 className="text-xl font-bold sm:text-2xl">
-              Qatar Charity
+              {footerData.brand}
             </h2>
           </div>
 
           <p className="max-w-md text-sm leading-7 text-gray-300 sm:text-base">
-            Connecting generosity with need through transparency and
-            technology. Making charitable giving more impactful in Qatar
-            and beyond.
+            {footerData.description}
           </p>
         </div>
 
         {/* Quick Links */}
         <div data-aos="fade-up">
           <h3 className="mb-6 text-lg font-semibold">
-            Quick Links
+            {footerData.quickLinksTitle}
           </h3>
 
           <ul className="space-y-4 text-sm text-gray-300 sm:text-base">
@@ -79,7 +78,7 @@ const Footer = () => {
         {/* Resources */}
         <div data-aos="fade-up">
           <h3 className="mb-6 text-lg font-semibold">
-            Resources
+            {footerData.resourcesTitle}
           </h3>
 
           <ul className="space-y-4 text-sm text-gray-300 sm:text-base">
@@ -103,7 +102,7 @@ const Footer = () => {
         {/* Contact Us */}
         <div data-aos="fade-up">
           <h3 className="mb-6 text-lg font-semibold">
-            Contact Us
+            {footerData.contactTitle}
           </h3>
 
           <ul
@@ -112,17 +111,17 @@ const Footer = () => {
             className="space-y-5 text-sm leading-7 text-gray-300 sm:text-base">
 
             <li>
-              Doha, Qatar
+              {footerData.addressLine1}
               <br />
-              West Bay, Diplomatic Area
+              {footerData.addressLine2}
             </li>
 
             <li>
               <Link
-                to="tel:+97444944444"
+                to=""
                 className="transition-colors duration-300 hover:text-white"
               >
-                +974 4494 4444
+                {footerData.phone}
               </Link>
             </li>
 
@@ -131,7 +130,7 @@ const Footer = () => {
                 to="mailto:info@qcharity.org"
                 className="transition-colors duration-300 hover:text-white"
               >
-                info@qcharity.org
+                {footerData.email}
               </Link>
             </li>
 
@@ -147,12 +146,11 @@ const Footer = () => {
           {/* Newsletter Text */}
           <div data-aos="fade-right" className="max-w-xl">
             <h3 className="mb-4 text-lg font-semibold sm:text-xl">
-              Stay Updated with Our Initiatives
+              {footerData.newsletterTitle}
             </h3>
 
             <p className="text-sm leading-7 text-gray-400 sm:text-base">
-              Subscribe to our newsletter to receive  updates on our <br />
-              campaigns, impact stories, and ways to help.
+               {footerData.newsletterDescription}
             </p>
           </div>
 
@@ -167,7 +165,7 @@ const Footer = () => {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Your email address"
+              placeholder={footerData. emailPlaceholder}
               className="min-w-0 flex-1 rounded-lg border border-white/10 bg-[#374457] px-5 py-3 text-sm text-white outline-none placeholder:text-gray-400 focus:border-white/40 sm:text-base"
             />
 
@@ -175,7 +173,7 @@ const Footer = () => {
               type="submit"
               className="rounded-lg bg-gradient-to-r from-[#94183D] to-[#C02D64] px-7 py-3 text-sm font-semibold transition-all duration-300 hover:opacity-90 sm:text-base"
             >
-              Subscribe
+              {footerData.subscribeButton}
             </button>
           </form>
 
@@ -188,7 +186,7 @@ const Footer = () => {
         <div className="flex flex-col items-center justify-between gap-5 px-5 py-6 text-xs text-gray-400 sm:px-8 sm:text-sm md:flex-row lg:px-10">
 
           <p className="text-center md:text-left">
-            © {new Date().getFullYear()} Qatar Charity Platform. All rights reserved.
+            © {new Date().getFullYear()} {footerData.copyrightSuffix}
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 sm:gap-7">

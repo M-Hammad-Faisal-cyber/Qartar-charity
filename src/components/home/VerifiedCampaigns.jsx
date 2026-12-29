@@ -1,17 +1,20 @@
 import React, { useContext } from "react";
 import { NavLink } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import { AppDataContext } from "../../context/AppDataContext";
 
 const VerifiedCampaigns = () => {
     const { verifiedCampaignsData } = useContext(AppDataContext);
+    const { t } = useTranslation("campaigns");
 
     if (!verifiedCampaignsData) return null;
 
     const { badge, heading, subtitle, footnote, cards, cta } =
         verifiedCampaignsData;
 
-    const formatQAR = (amount) => `QAR ${amount.toLocaleString("en-US")}`;
+    // Use translated currency
+    const formatQAR = (amount) => `${t("currency")} ${amount.toLocaleString("en-US")}`;
 
     return (
         <section className="w-full bg-[#FCFAF9] px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
@@ -79,15 +82,15 @@ const VerifiedCampaigns = () => {
                                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                                     />
 
-                                    {/* Category pill */}
+                                    {/* Category pill — RTL logical start */}
                                     <span
-                                        className={`absolute left-4 top-4 rounded-full px-3 py-1 text-xs font-serif sm:text-sm ${item.categoryBg} ${item.categoryText}`}
+                                        className={`absolute start-4 top-4 rounded-full px-3 py-1 text-xs font-serif sm:text-sm ${item.categoryBg} ${item.categoryText}`}
                                     >
                                         {item.category}
                                     </span>
 
-                                    {/* Verified check badge */}
-                                    <span className="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-md">
+                                    {/* Verified check badge — RTL logical end */}
+                                    <span className="absolute end-4 top-4 flex h-8 w-8 items-center justify-center rounded-full bg-white shadow-md">
                                         <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#8A1538] text-white">
                                             <svg
                                                 viewBox="0 0 24 24"
@@ -128,7 +131,7 @@ const VerifiedCampaigns = () => {
 
                                         {/* Percent + Raised amount */}
                                         <div className="flex items-center justify-between text-sm font-semibold text-[#4A2E2B] sm:text-base">
-                                            <span>{percent}% funded</span>
+                                            <span>{t("funded", { percent })}</span>
                                             <span>{formatQAR(item.raised)}</span>
                                         </div>
 
@@ -136,7 +139,7 @@ const VerifiedCampaigns = () => {
                                         <div
                                             className="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#E8DEDA]"
                                             role="progressbar"
-                                            aria-label={`${item.title} funding progress`}
+                                            aria-label={t("progress_aria", { title: item.title })}
                                             aria-valuenow={percent}
                                             aria-valuemin={0}
                                             aria-valuemax={100}
@@ -152,8 +155,8 @@ const VerifiedCampaigns = () => {
 
                                         {/* Raised label + Goal */}
                                         <div className="mt-1.5 flex items-center justify-between text-xs text-gray-500 sm:text-sm">
-                                            <span>Raised</span>
-                                            <span>Goal: {formatQAR(item.goal)}</span>
+                                            <span>{t("raised")}</span>
+                                            <span>{t("goal")}: {formatQAR(item.goal)}</span>
                                         </div>
 
                                     </div>
@@ -165,7 +168,7 @@ const VerifiedCampaigns = () => {
                                             to={item.donatePath}
                                             className="flex w-full items-center justify-center rounded-lg bg-[#8A1538] px-5 py-3 text-sm font-semibold text-white shadow-md transition duration-300 hover:bg-[#6D0F2B] hover:shadow-lg sm:text-base"
                                         >
-                                            Donate Now
+                                            {t("donate_now")}
                                         </NavLink>
 
                                         <div className="mt-3 flex items-center justify-center gap-2">

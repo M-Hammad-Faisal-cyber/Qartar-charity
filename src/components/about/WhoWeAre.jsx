@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { AppDataContext } from "../../context/AppDataContext";
 
 const WhoWeAre = () => {
-    const { whoWeAreData, missionData } = useContext(AppDataContext);
+    const { aboutPageData , whoWeAreData, missionData } = useContext(AppDataContext);
 
     // ---- Icon renderer (Who We Are cards) ----
     const renderIcon = (icon) => {
@@ -73,13 +73,12 @@ const WhoWeAre = () => {
                     {/* Heading */}
                     <div data-aos="fade-up" className="mb-10 text-center">
                         <h2 className="text-3xl font-extrabold leading-tight sm:text-4xl lg:text-[2.75rem]">
-                            <span className="text-[#3B2A26]">Who </span>
-                            <span className="text-[#7B1E3C]">We Are</span>
+                            <span className="text-[#3B2A26]">{aboutPageData.who}</span>
+                            <span className="text-[#7B1E3C]">{aboutPageData.weAre}</span>
                         </h2>
 
                         <p data-aos="fade-up" data-aos-delay="200" className="mx-auto mt-4 max-w-2xl text-base leading-8 text-gray-600 sm:text-lg sm:leading-8">
-                            We are Qatar’s trusted national donation platform, dedicated to building secure,
-                            transparent, and impactful giving experiences.
+                           {aboutPageData.description}
                         </p>
                     </div>
 

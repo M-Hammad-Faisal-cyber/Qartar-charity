@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { AppDataContext } from "../../context/AppDataContext";
 
 const TestimonialsCta = () => {
-    const { testimonialsData = [], changeCtaData } =
+    const { campaignPageData ,  testimonialsData = [], changeCtaData } =
         useContext(AppDataContext);
 
     if (!changeCtaData) return null;
@@ -19,7 +19,7 @@ const TestimonialsCta = () => {
                     {/* Heading */}
                     <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
                         <h2 data-aos="fade-up-left" className="text-2xl font-bold leading-tight text-[#1D2939] sm:text-3xl">
-                            What People Say
+                            {campaignPageData.WhatPeopleSays}
                         </h2>
                     </div>
 

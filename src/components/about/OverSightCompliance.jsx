@@ -2,7 +2,7 @@ import React, { useContext, useState } from "react";
 import { AppDataContext } from "../../context/AppDataContext";
 
 const OverSightCompliance = () => {
-    const { oversightData = [] } = useContext(AppDataContext);
+    const {aboutPageData ,oversightData = [] } = useContext(AppDataContext);
     const [activeIndex, setActiveIndex] = useState(0);
 
     const total = oversightData.length;
@@ -112,7 +112,7 @@ const OverSightCompliance = () => {
             {/* Heading */}
             <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
                 <h2 data-aos="fade-down" className="text-3xl font-bold leading-tight text-[#8A1538] sm:text-4xl">
-                    Oversight &amp; Compliance
+                   {aboutPageData.oversightCompliance}
                 </h2>
             </div>
 
@@ -205,7 +205,7 @@ const OverSightCompliance = () => {
             {/* Caption below slider */}
             <div data-aos="fade-up"className="mx-auto mt-10 max-w-3xl text-center sm:mt-12">
                 <p className="text-base text-gray-600 sm:text-lg">
-                    Ensuring accountability, compliance, and trust at every step.
+                    {aboutPageData.oversightLower}
                 </p>
             </div>
 

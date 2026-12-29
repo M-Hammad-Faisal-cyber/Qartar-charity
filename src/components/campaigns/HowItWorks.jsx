@@ -4,7 +4,7 @@ import { AppDataContext } from "../../context/AppDataContext";
 
 const HowItWorks = () => {
     // Getting campaign data from Context API
-    const { campaignHowItWorksData, aboutCauseData } =
+    const { campaignPageData, campaignHowItWorksData, aboutCauseData } =
         useContext(AppDataContext);
 
     return (
@@ -17,7 +17,7 @@ const HowItWorks = () => {
                     {/* Section Heading */}
                     <div className="mx-auto mb-12 max-w-3xl text-center sm:mb-14">
                         <h2 data-aos="fade-down" className="text-2xl font-bold leading-tight text-[#1D2939] sm:text-3xl">
-                            How It Works
+                            {campaignPageData.HowItWorksHeading}
                         </h2>
                     </div>
 
