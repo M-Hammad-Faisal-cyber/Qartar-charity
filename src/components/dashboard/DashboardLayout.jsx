@@ -102,8 +102,8 @@ const DashboardLayout = () => {
     };
 
     return (
-        <div className="flex min-h-screen w-full bg-[#F4EFEA]">
-            <aside className="w-64 shrink-0 bg-[#6B2B2E] text-white flex flex-col">
+        <div className="flex h-screen w-full overflow-hidden bg-[#F4EFEA]">
+            <aside className="fixed left-0 top-0 z-30 flex h-screen w-64 shrink-0 flex-col overflow-y-auto bg-[#6B2B2E] text-white">
                 <div className="px-6 pt-7 pb-8">
                     <h1 className="text-2xl font-bold tracking-tight">{t("dashboard")}</h1>
                 </div>
@@ -134,8 +134,8 @@ const DashboardLayout = () => {
                 </nav>
             </aside>
 
-            <div className="flex flex-1 flex-col min-w-0">
-                <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-6 lg:px-8">
+            <div className="ml-64 flex min-w-0 flex-1 flex-col">
+                <header className="fixed left-64 right-0 top-0 z-20 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-6 lg:px-8">
                     <h2 className="text-lg font-medium text-gray-800">{getPageTitle()}</h2>
 
                     <div className="flex items-center gap-4">
@@ -165,7 +165,7 @@ const DashboardLayout = () => {
                     </div>
                 </header>
 
-                <main className="flex-1 p-6 lg:p-8">
+                <main className="mt-16 min-h-0 flex-1 overflow-y-auto p-6 lg:p-8">
                     <Outlet />
                 </main>
             </div>
