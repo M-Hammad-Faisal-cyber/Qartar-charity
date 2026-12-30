@@ -173,11 +173,11 @@ export const platformFeaturesData = {
   heading: "Platform Features",
   subtitle: "Advanced capabilities designed for all stakeholders in the charitable ecosystem",
   categories: [
-    { key: "all",           label: "All Features" },
-    { key: "transparency",  label: "Transparency" },
-    { key: "security",      label: "Security & Compliance" },
-    { key: "sandi",         label: "Sandi Integration" },
-    { key: "management",    label: "Management" },
+    { key: "all", label: "All Features" },
+    { key: "transparency", label: "Transparency" },
+    { key: "security", label: "Security & Compliance" },
+    { key: "sandi", label: "Sandi Integration" },
+    { key: "management", label: "Management" },
     { key: "accessibility", label: "Accessibility" },
   ],
   features: [
@@ -270,9 +270,9 @@ export const campaignHeroData = {
   backgroundImage: campaignHero,
 };
 
-export const campaignPageData= {
-    HowItWorksHeading : "How It Works" ,
-    WhatPeopleSays : "What People Say" ,
+export const campaignPageData = {
+  HowItWorksHeading: "How It Works",
+  WhatPeopleSays: "What People Say",
 }
 
 export const campaignHowItWorksData = [
@@ -328,40 +328,43 @@ export const aboutHeroData = {
 };
 
 
-export const aboutPageData= {
-    who : "Who" ,
-    weAre : "We Are" ,
-    description : "We are Qatar’s trusted national donation platform, dedicated to building secure, transparent, and impactful giving experiences." ,
-    oversightCompliance : "Oversight & Compliance" ,
-    oversightLower : "Ensuring accountability, compliance, and trust at every step." , 
+export const aboutPageData = {
+  who: "Who",
+  weAre: "We Are",
+  description: "We are Qatar’s trusted national donation platform, dedicated to building secure, transparent, and impactful giving experiences.",
+  oversightCompliance: "Oversight & Compliance",
+  oversightLower: "Ensuring accountability, compliance, and trust at every step.",
 }
 
 // donor page extra data 
-export const donorPageData= {
-   sliderBadge : "Making a Difference" ,
-   donateBtn : "Donate Now" ,
-   aboutBtn : "About Us" ,
-   section1Heading : "Corporate Sponsorship" ,
-   section1description : "Partner with us to create long-lasting social impact. Our corporate sponsorship program provides verified reports, branding visibility, and impactful opportunities for companies to give back." , 
-   section1Btn : "Become a Corporate Partner" ,
-   section2Heading : "Choose a Payment Method" ,
-   section2Btn : "Donate" ,
-   section3Heading : "Active Campaigns" ,
-   cardBtn : "Donate Now " ,
-   cardTarget : "Target" , 
-   cardRaised : "Raised" , 
-   section3Badge : "Transparent Process" ,
-   section3Heading : "What Happens With Your Donation?"  ,
-   section3Description : "Every contribution goes through a carefully managed process to ensure maximum impact and transparency." ,
-   section4Badge : "See Our Impact" ,
-   section4Heading : "Witness the Difference"  ,
-   section4Description : "Watch these videos to see how your donations transform lives and communities ." ,
-   section5Badge : "Trust & Transparency" ,
-   section5Heading : "Why Choose Us?"  ,
-   section5Description : "We are committed to building trust by ensuring transparency, compliance, and security in every step of the donation process." ,
-   lowerCardHeading : "" ,
-   lowerCardDescription : "" ,
-   lowerCardBtn : "" ,
+export const donorPageData = {
+  sliderBadge: "Making a Difference",
+  donateBtn: "Donate Now",
+  aboutBtn: "About Us",
+  section1Heading: "Corporate Sponsorship",
+  section1description: "Partner with us to create long-lasting social impact. Our corporate sponsorship program provides verified reports, branding visibility, and impactful opportunities for companies to give back.",
+  section1Btn: "Become a Corporate Partner",
+  section2Heading: "Choose a Payment Method",
+  section2Btn: "Donate",
+  section3Heading: "Active Campaigns",
+  cardBtn: "Donate Now ",
+  cardTarget: "Target",
+  cardRaised: "Raised",
+  section3Badge: "Transparent Process",
+  section3Heading: "What Happens With Your",
+  section3SubHeading: "Donation?",
+  section3Description: "Every contribution goes through a carefully managed process to ensure maximum impact and transparency.",
+  section4Badge: "See Our Impact",
+  section4Heading: "Witness the",
+  section4SubHeading: "Difference",
+  section4Description: "Watch these videos to see how your donations transform lives and communities .",
+  section5Badge: "Trust & Transparency",
+  section5Heading: "Why Choose ",
+  section5SubHeading: "Us?",
+  section5Description: "We are committed to building trust by ensuring transparency, compliance, and security in every step of the donation process.",
+  lowerCardHeading: "Ready to Make a Difference?",
+  lowerCardDescription: "Your donation can change lives today.",
+  lowerCardBtn: "Donate now",
 }
 
 
@@ -477,8 +480,97 @@ export const chooseusData = [
 ];
 
 export const contactData = {
-  title: "Contact Us",
-  description: "Get in touch with our team.",
+  hero: {
+    heading: "We'd love to hear from you",
+    description:
+      "Whether it's about donations, receipts, or support — our team is here to help you.",
+    highlight: "We reply within 24 hours.",
+    primaryButton: { text: "View Campaigns", path: "/campaigns" },
+    secondaryButton: { text: "Get Started", path: "#contact-form" },
+  },
+
+  section: {
+    heading: "Get In Touch",
+    subtitle:
+      "We'd love to hear from you. Reach out to us with any questions or inquiries.",
+  },
+
+  form: {
+    title: "Send us a Message",
+    subtitle: "We'll respond as soon as possible",
+    namePlaceholder: "Your Full Name",
+    emailPlaceholder: "Your Email Address",
+    topicPlaceholder: "Choose a Topic",
+    topics: [
+      { value: "General Inquiry", label: "General Inquiry" },
+      { value: "Donation Support", label: "Donation Support" },
+      { value: "Campaign Information", label: "Campaign Information" },
+      { value: "Technical Support", label: "Technical Support" },
+      { value: "Other", label: "Other" },
+    ],
+    subjectPlaceholder: "Subject",
+    messagePlaceholder: "Your Message",
+    submitButton: "Send Message",
+  },
+
+  info: {
+    title: "Contact Information",
+    email: {
+      label: "Email",
+      value: "support@charity.org",
+      href: "mailto:support@charity.org",
+      note: "Typically replies within 24 hours",
+    },
+    phone: {
+      label: "Phone",
+      value: "+123 456 7890",
+      href: "tel:+1234567890",
+      note: "WhatsApp Available (9AM - 5PM)",
+    },
+    office: {
+      label: "Office",
+      address: "123 Charity Street, City, Country",
+      note: "Visit by appointment only",
+    },
+  },
+
+  support: {
+    title: "Quick Support",
+    items: [
+      {
+        id: 1,
+        title: "Download Receipts",
+        description: "Access your donation records",
+        path: "",
+      },
+      {
+        id: 2,
+        title: "Donation History / FAQs",
+        description: "View your contributions and common questions",
+        path: "",
+      },
+      {
+        id: 3,
+        title: "Need Help? Visit FAQs",
+        description: "Find answers to common questions",
+        path: "",
+      },
+    ],
+  },
+
+  map: {
+    locationLabel: "LOCATION",
+    heading: "Visit Our Office",
+    description:
+      "We're conveniently located for your convenience. Stop by our office for inquiries, support, or to connect with our team in person.",
+    iframeTitle: "Qatar Charity Office Location",
+    headquartersTitle: "Headquarters",
+    addressForMap: "West Bay, Diplomatic Area, Doha, Qatar",
+    addressLine1: "West Bay, Diplomatic Area",
+    addressLine2: "Doha, Qatar",
+    directionsButton: "Get Directions",
+    copyButton: "Copy Address",
+  },
 };
 
 export const footerData = {
@@ -523,13 +615,35 @@ export const footerLinks = [
   { name: "Cookie Policy", path: "/cookie-policy" },
 ];
 
+
+export const loginRegisterData = {
+  joinMovement: "Join The Movement",
+  emailAddress: "Email Address",
+  emailPlaceholder: "Enter your email",
+  password: "Password",
+  passwordPlaceholder: "Enter your password",
+  forgotPassword: "Forgot Password?",
+  login: "Login",
+  noAccount: "Don't have an account?",
+  signUp: "Sign Up",
+  createHope: "Create Hope Today",
+  fullName: "Full Name",
+  fullNamePlaceholder: "Enter your full name",
+  confirmPassword: "Confirm Password",
+  confirmPasswordPlaceholder: "Confirm your password",
+  alreadyAccount: "Already have an account?",
+  loginLink: "Login",
+};
+
+
+
 export default {
   sliderData, homeHeroSliderData, trustedCommunityData, donationImpactData,
   verifiedCampaignsData, platformSandiData, transformingData, platformFeaturesData,
   usersSayData, faqData, campaignHeroData, campaignPageData, campaignHowItWorksData, camcampaignsData,
-  testimonialsData, changeCtaData, aboutCauseData, aboutHeroData, aboutPageData , donorPageData , whoWeAreData,
+  testimonialsData, changeCtaData, aboutCauseData, aboutHeroData, aboutPageData, donorPageData, whoWeAreData,
   missionData, sandiData, missionVisionData, howItWorksData, oversightData,
   ctaData, donorData, sponsorshipData, paymentMethodsData, activecampaignsData,
-  transparencyData, impactVideosData, chooseusData, contactData, footerData ,
-  quickLinks, resources, footerLinks,
+  transparencyData, impactVideosData, chooseusData, contactData, footerData,
+  quickLinks, resources, footerLinks, loginRegisterData ,
 };

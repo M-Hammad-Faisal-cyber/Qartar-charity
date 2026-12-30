@@ -1,6 +1,7 @@
 import React, { useContext } from "react";
 import { NavLink } from "react-router-dom";
 
+
 import { AppDataContext } from "../../context/AppDataContext";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Autoplay, EffectFade } from "swiper/modules";
@@ -11,7 +12,8 @@ import "swiper/css/pagination";
 import "swiper/css/effect-fade";
 
 const DonorSlider = () => {
-    const { sliderData } = useContext(AppDataContext);
+    
+    const { sliderData , donorPageData } = useContext(AppDataContext);
 
     // Manually control AOS animations so only the active slide animates
     const triggerSlideAnimations = (swiper) => {
@@ -104,7 +106,7 @@ const DonorSlider = () => {
                                             d="M20.8 4.6a5.5 5.5 0 00-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 00-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 00-.1-7.8z"
                                         />
                                     </svg>
-                                    Making a Difference
+                                    {donorPageData.sliderBadge}
                                 </div>
 
                                 {/* Heading */}
@@ -134,7 +136,7 @@ const DonorSlider = () => {
                                         to="/donor"
                                         className="flex items-center gap-3 rounded-xl bg-[#A52655] px-7 py-3 text-lg font-semibold text-white shadow-lg transition duration-300 hover:bg-[#85183F] sm:text-xl"
                                     >
-                                        Donate Now
+                                       {donorPageData.donateBtn}
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             viewBox="0 0 24 24"
@@ -157,7 +159,7 @@ const DonorSlider = () => {
                                         to="/about"
                                         className="rounded-xl border-2 border-white/80 px-7 py-3 text-lg font-semibold text-white transition duration-300 hover:bg-white hover:text-[#94183D] sm:text-xl"
                                     >
-                                        About Us
+                                        {donorPageData.aboutBtn}
                                     </NavLink>
 
                                 </div>

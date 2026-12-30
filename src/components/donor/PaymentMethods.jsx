@@ -6,7 +6,7 @@ import payment_method from '../../images/payment_method.avif' ;
 
 const PaymentMethods = () => {
   // Getting payment methods data from Context API
-  const { paymentMethodsData } = useContext(AppDataContext);
+  const { paymentMethodsData , donorPageData } = useContext(AppDataContext);
 
   // Payment Icons
   const renderIcon = (icon) => {
@@ -111,7 +111,7 @@ const PaymentMethods = () => {
         {/* Section Heading */}
         <div className="mb-8 text-center md:mb-10">
           <h2 data-aos="zoom-in" className="text-2xl font-bold text-white sm:text-3xl md:text-4xl">
-            Choose a Payment Method
+            {donorPageData.section2Heading}
           </h2>
         </div>
 
@@ -144,7 +144,7 @@ const PaymentMethods = () => {
                 to="/donor"
                 className="mt-4 inline-flex items-center justify-center rounded-xl bg-[#A52655] px-7 py-2.5 text-sm font-medium text-white transition duration-300 hover:bg-[#85183F] sm:text-base"
               >
-                Donate
+                {donorPageData.section2Btn}
               </NavLink>
             </div>
           ))}

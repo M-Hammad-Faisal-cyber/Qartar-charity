@@ -1,12 +1,17 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDashboard } from "../../context/DashboardContext";
 import StatCard from "./StatCard";
 
 const Authority = () => {
     const { dashboardData, updateData } = useDashboard();
+    const { t } = useTranslation("dashboard");
     const { stats, approvals, alerts } = dashboardData.authority;
 
     const [selectedIds, setSelectedIds] = useState([]);
+
+    const tv = (val) =>
+        val ? t(`values.${val.toLowerCase().replace(/\s+/g, "_")}`, { defaultValue: val }) : "";
 
     const toggleSelect = (id) => {
         setSelectedIds((prev) =>
@@ -15,10 +20,7 @@ const Authority = () => {
     };
 
     const applyDecision = (decision) => {
-        if (selectedIds.length === 0) {
-            console.log("No campaigns selected for:", decision);
-            return;
-        }
+        if (selectedIds.length === 0) return;
 
         const updatedApprovals = approvals.map((item) =>
             selectedIds.includes(item.id) ? { ...item, status: decision } : item
@@ -32,49 +34,39 @@ const Authority = () => {
             },
         }));
 
-        console.log(`Authority ${decision} applied to IDs:`, selectedIds);
-        console.log("Updated approvals:", updatedApprovals);
-
         setSelectedIds([]);
     };
 
     return (
         <div className="space-y-6">
-            <h1 className="text-2xl font-bold text-[#4A2E2B]">
-                Authority Dashboard
-            </h1>
+            <h1 className="text-2xl font-bold text-[#4A2E2B]">{t("authority_dashboard")}</h1>
 
-            {/* Stats */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {stats.map((stat) => (
-                    <StatCard key={stat.id} label={stat.label} value={stat.value} />
+                    <StatCard key={stat.id} label={tv(stat.label)} value={tv(stat.value)} />
                 ))}
             </div>
 
-            {/* Campaign Approvals */}
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
                 <h2 className="mb-5 text-lg font-medium text-gray-800">
-                    Campaign Approvals
+                    {t("campaign_approvals")}
                 </h2>
 
                 <div className="overflow-x-auto rounded-xl">
-                    <table className="w-full border-collapse text-left text-sm">
+                    <table className="w-full border-collapse text-start text-sm">
                         <thead>
                             <tr className="bg-[#6B2B2E] text-white">
                                 <th className="px-4 py-3.5 font-semibold w-10"></th>
-                                <th className="px-4 py-3.5 font-semibold">Campaign</th>
-                                <th className="px-4 py-3.5 font-semibold">Charity</th>
-                                <th className="px-4 py-3.5 font-semibold">Category</th>
-                                <th className="px-4 py-3.5 font-semibold">Raised</th>
-                                <th className="px-4 py-3.5 font-semibold">Status</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("campaign")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("charity")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("category")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("raised")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("status")}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-300/60">
                             {approvals.map((item, idx) => (
-                                <tr
-                                    key={item.id}
-                                    className={idx % 2 === 0 ? "bg-[#F7F3F0]" : "bg-white"}
-                                >
+                                <tr key={item.id} className={idx % 2 === 0 ? "bg-[#F7F3F0]" : "bg-white"}>
                                     <td className="px-4 py-4">
                                         <input
                                             type="checkbox"
@@ -83,11 +75,11 @@ const Authority = () => {
                                             className="h-4 w-4 accent-[#6B2B2E]"
                                         />
                                     </td>
-                                    <td className="px-4 py-4 text-gray-700">{item.campaign}</td>
+                                    <td className="px-4 py-4 text-gray-700">{tv(item.campaign)}</td>
                                     <td className="px-4 py-4 text-gray-700">{item.charity}</td>
-                                    <td className="px-4 py-4 text-gray-700">{item.category}</td>
+                                    <td className="px-4 py-4 text-gray-700">{tv(item.category)}</td>
                                     <td className="px-4 py-4 text-gray-700">{item.raised}</td>
-                                    <td className="px-4 py-4 text-gray-700">{item.status}</td>
+                                    <td className="px-4 py-4 text-gray-700">{tv(item.status)}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -100,7 +92,7 @@ const Authority = () => {
                         onClick={() => applyDecision("Approved")}
                         className="rounded-lg bg-[#0BA045] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#098a3b]"
                     >
-                        Approve Selected
+                        {t("approve_selected")}
                     </button>
 
                     <button
@@ -108,15 +100,14 @@ const Authority = () => {
                         onClick={() => applyDecision("Rejected")}
                         className="rounded-lg bg-[#E11D1D] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#c41616]"
                     >
-                        Reject Selected
+                        {t("reject_selected")}
                     </button>
                 </div>
             </div>
 
-            {/* Suspicious Activity Alerts */}
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
                 <h2 className="mb-4 text-lg font-medium text-gray-800">
-                    Suspicious Activity Alerts
+                    {t("suspicious_alerts")}
                 </h2>
 
                 <div className="space-y-3">
@@ -129,7 +120,7 @@ const Authority = () => {
                                     : "bg-[#FCF4CE] text-[#8A6D1F]"
                             }`}
                         >
-                            {alert.message}
+                            {tv(alert.message)}
                         </div>
                     ))}
                 </div>

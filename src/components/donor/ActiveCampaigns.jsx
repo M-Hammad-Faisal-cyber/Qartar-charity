@@ -7,7 +7,7 @@ import { AppDataContext } from "../../context/AppDataContext";
 const ActiveCampaigns = () => {
 
   // Getting campaign data from Context API
-  const { activecampaignsData } = useContext(AppDataContext);
+  const { activecampaignsData , donorPageData } = useContext(AppDataContext);
 
   // Formatting donation amounts
   const formatAmount = (amount) => {
@@ -22,7 +22,7 @@ const ActiveCampaigns = () => {
         {/* Section Heading */}
         <div className="mb-7 text-center md:mb-9">
           <h2 data-aos="zoom-out" className="text-2xl font-bold leading-tight text-[#1D2939] sm:text-3xl">
-            Active Campaigns
+            {donorPageData.section3Heading}
           </h2>
         </div>
 
@@ -71,11 +71,11 @@ const ActiveCampaigns = () => {
                     <div className="mb-2 flex items-center justify-between gap-2 text-sm text-gray-700">
 
                       <span>
-                        Raised: {formatAmount(item.raised)}
+                        {donorPageData.cardTarget}: {formatAmount(item.raised)}
                       </span>
 
                       <span>
-                        Target: {formatAmount(item.target)}
+                        {donorPageData.cardRaised}: {formatAmount(item.target)}
                       </span>
 
                     </div>
@@ -102,7 +102,7 @@ const ActiveCampaigns = () => {
                     to="/contact"
                     className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-[#A52655] px-5 py-2.5 text-sm font-semibold text-white transition duration-300 hover:bg-[#85183F] sm:text-base"
                   >
-                    Donate Now
+                    {donorPageData.cardBtn}
                   </NavLink>
 
                 </div>

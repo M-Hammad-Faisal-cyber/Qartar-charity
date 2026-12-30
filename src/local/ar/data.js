@@ -349,17 +349,20 @@ export const donorPageData = {
     cardTarget: "هدف",
     cardRaised: "نشأ",
     section3Badge: "عملية شفافة",
-    section3Heading: "ماذا يحدث لتبرعك؟",
+    section3Heading: "ماذا يحدث",
+    section3SubHeading : "لتبرعك?" ,
     section3Description: "تخضع كل مساهمة لعملية مُدارة بعناية، وذلك لضمان تحقيق أقصى قدر من الأثر والشفافية.",
     section4Badge: "اطلع على أثرنا",
-    section4Heading: "شاهد الفرق",
+    section4Heading: "شاهد ",
+    section4SubHeading : "الفرق" ,
     section4Description: "شاهد هذه المقاطع لترى كيف تُغيّر تبرعاتك حياة الأفراد والمجتمعات.",
     section5Badge: "الثقة والشفافية",
     section5Heading: "لماذا تختارنا؟",
+    section5SubHeading : "?" ,
     section5Description: "نحن ملتزمون ببناء الثقة من خلال ضمان الشفافية والامتثال والأمان في كل خطوة من خطوات عملية التبرع.",
-    lowerCardHeading: "",
-    lowerCardDescription: "",
-    lowerCardBtn: "",
+    lowerCardHeading: "هل أنت مستعد لإحداث تغيير؟",
+    lowerCardDescription: "يمكن لتبرعك أن يغير حياة الآخرين اليوم.",
+    lowerCardBtn: "تبرع الآن",
   
 }
 
@@ -474,8 +477,97 @@ export const chooseusData = [
 ];
 
 export const contactData = {
-    title: "اتصل بنا",
-    description: "تواصل مع فريقنا.",
+  hero: {
+    heading: "يسعدنا أن نسمع منك",
+    description:
+      "سواء كان استفسارك حول التبرعات أو الإيصالات أو الدعم — فريقنا هنا لمساعدتك.",
+    highlight: "نرد خلال 24 ساعة.",
+    primaryButton: { text: "عرض الحملات", path: "/campaigns" },
+    secondaryButton: { text: "ابدأ الآن", path: "#contact-form" },
+  },
+
+  section: {
+    heading: "تواصل معنا",
+    subtitle:
+      "يسعدنا التواصل معك. راسلنا لأي أسئلة أو استفسارات.",
+  },
+
+  form: {
+    title: "أرسل لنا رسالة",
+    subtitle: "سنرد عليك في أقرب وقت ممكن",
+    namePlaceholder: "الاسم الكامل",
+    emailPlaceholder: "بريدك الإلكتروني",
+    topicPlaceholder: "اختر موضوعاً",
+    topics: [
+      { value: "General Inquiry", label: "استفسار عام" },
+      { value: "Donation Support", label: "دعم التبرعات" },
+      { value: "Campaign Information", label: "معلومات الحملة" },
+      { value: "Technical Support", label: "الدعم الفني" },
+      { value: "Other", label: "أخرى" },
+    ],
+    subjectPlaceholder: "الموضوع",
+    messagePlaceholder: "رسالتك",
+    submitButton: "إرسال الرسالة",
+  },
+
+  info: {
+    title: "معلومات الاتصال",
+    email: {
+      label: "البريد الإلكتروني",
+      value: "support@charity.org",
+      href: "mailto:support@charity.org",
+      note: "عادةً ما نرد خلال 24 ساعة",
+    },
+    phone: {
+      label: "الهاتف",
+      value: "+123 456 7890",
+      href: "tel:+1234567890",
+      note: "واتساب متاح (9 صباحاً - 5 مساءً)",
+    },
+    office: {
+      label: "المكتب",
+      address: "شارع الخير 123، المدينة، الدولة",
+      note: "الزيارة بموعد مسبق فقط",
+    },
+  },
+
+  support: {
+    title: "دعم سريع",
+    items: [
+      {
+        id: 1,
+        title: "تنزيل الإيصالات",
+        description: "الوصول إلى سجلات تبرعاتك",
+        path: "",
+      },
+      {
+        id: 2,
+        title: "سجل التبرعات / الأسئلة الشائعة",
+        description: "عرض مساهماتك والأسئلة الشائعة",
+        path: "",
+      },
+      {
+        id: 3,
+        title: "تحتاج مساعدة؟ زر الأسئلة الشائعة",
+        description: "اعثر على إجابات للأسئلة الشائعة",
+        path: "",
+      },
+    ],
+  },
+
+  map: {
+    locationLabel: "الموقع",
+    heading: "قم بزيارة مكتبنا",
+    description:
+      "نحن في موقع مناسب لراحتك. تفضل بزيارة مكتبنا للاستفسارات أو الدعم أو للتواصل مع فريقنا شخصياً.",
+    iframeTitle: "موقع مكتب قطر الخيرية",
+    headquartersTitle: "المقر الرئيسي",
+    addressForMap: "West Bay, Diplomatic Area, Doha, Qatar",
+    addressLine1: "الخليج الغربي، المنطقة الدبلوماسية",
+    addressLine2: "الدوحة، قطر",
+    directionsButton: "احصل على الاتجاهات",
+    copyButton: "نسخ العنوان",
+  },
 };
 
 
@@ -522,6 +614,26 @@ export const footerLinks = [
     { name: "سياسة ملفات تعريف الارتباط", path: "/cookie-policy" },
 ];
 
+
+export const loginRegisterData = {
+  joinMovement: "انضم إلى الحركة",
+  emailAddress: "البريد الإلكتروني",
+  emailPlaceholder: "أدخل بريدك الإلكتروني",
+  password: "كلمة المرور",
+  passwordPlaceholder: "أدخل كلمة المرور",
+  forgotPassword: "نسيت كلمة المرور؟",
+  login: "تسجيل الدخول",
+  noAccount: "ليس لديك حساب؟",
+  signUp: "إنشاء حساب",
+  createHope: "اصنع الأمل اليوم",
+  fullName: "الاسم الكامل",
+  fullNamePlaceholder: "أدخل اسمك الكامل",
+  confirmPassword: "تأكيد كلمة المرور",
+  confirmPasswordPlaceholder: "أكد كلمة المرور",
+  alreadyAccount: "لديك حساب بالفعل؟",
+  loginLink: "تسجيل الدخول",
+};
+
 export default {
     sliderData, homeHeroSliderData, trustedCommunityData, donationImpactData,
     verifiedCampaignsData, platformSandiData, transformingData, platformFeaturesData,
@@ -530,5 +642,5 @@ export default {
     missionData, sandiData, missionVisionData, howItWorksData, oversightData,
     ctaData, donorData, sponsorshipData, paymentMethodsData, activecampaignsData,
     transparencyData, impactVideosData, chooseusData, contactData, footerData,
-    quickLinks, resources, footerLinks,
+    quickLinks, resources, footerLinks, loginRegisterData , 
 };

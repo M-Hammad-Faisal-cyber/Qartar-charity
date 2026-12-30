@@ -1,8 +1,10 @@
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDashboard } from "../../context/DashboardContext";
 
 const Donors = () => {
     const { dashboardData, updateData } = useDashboard();
+    const { t } = useTranslation("dashboard");
     const [showForm, setShowForm] = useState(false);
     const [newDonor, setNewDonor] = useState({
         name: "",
@@ -10,6 +12,9 @@ const Donors = () => {
         totalDonations: "0 QAR",
         engagementLevel: "Low",
     });
+
+    const tv = (val) =>
+        val ? t(`values.${val.toLowerCase().replace(/\s+/g, "_")}`, { defaultValue: val }) : "";
 
     const handleAddDonor = (e) => {
         e.preventDefault();
@@ -22,11 +27,9 @@ const Donors = () => {
             name: newDonor.name,
             type: newDonor.type,
             totalDonations: newDonor.totalDonations || "0 QAR",
-            lastDonation: new Date().toLocaleDateString("en-GB", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-            }).replace(/ /g, "-"),
+            lastDonation: new Date()
+                .toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
+                .replace(/ /g, "-"),
             engagementLevel: newDonor.engagementLevel,
         };
 
@@ -35,7 +38,6 @@ const Donors = () => {
             donors: [...prev.donors, donorObj],
         }));
 
-        console.log("New Donor Added to localStorage:", donorObj);
         setNewDonor({
             name: "",
             type: "Individual",
@@ -45,44 +47,36 @@ const Donors = () => {
         setShowForm(false);
     };
 
-    const handleExport = () => {
-        console.log("Export Donor Report — Data:", dashboardData.donors);
-    };
-
     return (
         <div className="space-y-6">
-            <h1 className="text-2xl font-bold text-[#4A2E2B]">Donors</h1>
+            <h1 className="text-2xl font-bold text-[#4A2E2B]">{t("donors_title")}</h1>
 
-            {/* Registered Donors */}
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
                 <h2 className="mb-5 text-lg font-medium text-gray-800">
-                    Registered Donors
+                    {t("registered_donors")}
                 </h2>
 
                 <div className="overflow-x-auto rounded-xl">
-                    <table className="w-full border-collapse text-left text-sm">
+                    <table className="w-full border-collapse text-start text-sm">
                         <thead>
                             <tr className="bg-[#6B2B2E] text-white">
-                                <th className="px-4 py-3.5 font-semibold">ID</th>
-                                <th className="px-4 py-3.5 font-semibold">Donor Name</th>
-                                <th className="px-4 py-3.5 font-semibold">Type</th>
-                                <th className="px-4 py-3.5 font-semibold">Total Donations</th>
-                                <th className="px-4 py-3.5 font-semibold">Last Donation</th>
-                                <th className="px-4 py-3.5 font-semibold">Engagement Level</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("id")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("donor_name")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("type")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("total_donations")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("last_donation")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("engagement_level")}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-300/60">
                             {dashboardData.donors.map((donor, idx) => (
-                                <tr
-                                    key={donor.id}
-                                    className={idx % 2 === 0 ? "bg-[#F7F3F0]" : "bg-white"}
-                                >
+                                <tr key={donor.id} className={idx % 2 === 0 ? "bg-[#F7F3F0]" : "bg-white"}>
                                     <td className="px-4 py-4 text-gray-700">{donor.donorId}</td>
                                     <td className="px-4 py-4 text-gray-700">{donor.name}</td>
-                                    <td className="px-4 py-4 text-gray-700">{donor.type}</td>
+                                    <td className="px-4 py-4 text-gray-700">{tv(donor.type)}</td>
                                     <td className="px-4 py-4 text-gray-700">{donor.totalDonations}</td>
                                     <td className="px-4 py-4 text-gray-700">{donor.lastDonation}</td>
-                                    <td className="px-4 py-4 text-gray-700">{donor.engagementLevel}</td>
+                                    <td className="px-4 py-4 text-gray-700">{tv(donor.engagementLevel)}</td>
                                 </tr>
                             ))}
                         </tbody>
@@ -90,10 +84,9 @@ const Donors = () => {
                 </div>
             </div>
 
-            {/* Donor Management */}
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
                 <h2 className="mb-4 text-lg font-medium text-gray-800">
-                    Donor Management
+                    {t("donor_management")}
                 </h2>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -102,15 +95,15 @@ const Donors = () => {
                         onClick={() => setShowForm((v) => !v)}
                         className="w-full rounded-lg bg-[#6B2B2E] px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#552124]"
                     >
-                        Add New Donor
+                        {t("add_new_donor")}
                     </button>
 
                     <button
                         type="button"
-                        onClick={handleExport}
+                        onClick={() => console.log("Export Donor Report:", dashboardData.donors)}
                         className="w-full rounded-lg bg-[#0BA045] px-6 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#098a3b]"
                     >
-                        Export Donor Report
+                        {t("export_donor_report")}
                     </button>
                 </div>
 
@@ -121,39 +114,35 @@ const Donors = () => {
                     >
                         <div>
                             <label className="mb-1 block text-sm font-medium text-gray-700">
-                                Donor Name
+                                {t("donor_name")}
                             </label>
                             <input
                                 type="text"
                                 required
                                 value={newDonor.name}
-                                onChange={(e) =>
-                                    setNewDonor({ ...newDonor, name: e.target.value })
-                                }
-                                placeholder="e.g. Al Jazeera Media"
+                                onChange={(e) => setNewDonor({ ...newDonor, name: e.target.value })}
+                                placeholder={t("placeholder_donor_name")}
                                 className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#6B2B2E]"
                             />
                         </div>
 
                         <div>
                             <label className="mb-1 block text-sm font-medium text-gray-700">
-                                Type
+                                {t("type")}
                             </label>
                             <select
                                 value={newDonor.type}
-                                onChange={(e) =>
-                                    setNewDonor({ ...newDonor, type: e.target.value })
-                                }
+                                onChange={(e) => setNewDonor({ ...newDonor, type: e.target.value })}
                                 className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#6B2B2E]"
                             >
-                                <option value="Individual">Individual</option>
-                                <option value="Corporate">Corporate</option>
+                                <option value="Individual">{tv("Individual")}</option>
+                                <option value="Corporate">{tv("Corporate")}</option>
                             </select>
                         </div>
 
                         <div>
                             <label className="mb-1 block text-sm font-medium text-gray-700">
-                                Total Donations
+                                {t("total_donations")}
                             </label>
                             <input
                                 type="text"
@@ -161,29 +150,26 @@ const Donors = () => {
                                 onChange={(e) =>
                                     setNewDonor({ ...newDonor, totalDonations: e.target.value })
                                 }
-                                placeholder="e.g. 50,000 QAR"
+                                placeholder={t("placeholder_total_donations")}
                                 className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#6B2B2E]"
                             />
                         </div>
 
                         <div>
                             <label className="mb-1 block text-sm font-medium text-gray-700">
-                                Engagement Level
+                                {t("engagement_level")}
                             </label>
                             <select
                                 value={newDonor.engagementLevel}
                                 onChange={(e) =>
-                                    setNewDonor({
-                                        ...newDonor,
-                                        engagementLevel: e.target.value,
-                                    })
+                                    setNewDonor({ ...newDonor, engagementLevel: e.target.value })
                                 }
                                 className="w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#6B2B2E]"
                             >
-                                <option value="Low">Low</option>
-                                <option value="Medium">Medium</option>
-                                <option value="High">High</option>
-                                <option value="Very High">Very High</option>
+                                <option value="Low">{tv("Low")}</option>
+                                <option value="Medium">{tv("Medium")}</option>
+                                <option value="High">{tv("High")}</option>
+                                <option value="Very High">{tv("Very High")}</option>
                             </select>
                         </div>
 
@@ -192,7 +178,7 @@ const Donors = () => {
                                 type="submit"
                                 className="rounded-lg bg-[#6B2B2E] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#552124]"
                             >
-                                Save Donor
+                                {t("save_donor")}
                             </button>
                         </div>
                     </form>

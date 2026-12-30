@@ -1,17 +1,6 @@
 import React from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-
-const navItems = [
-    { name: "Overview", path: "/dashboard", icon: "home" },
-    { name: "Donations", path: "/dashboard/donations", icon: "heart" },
-    { name: "Donors", path: "/dashboard/donors", icon: "donors" },
-    { name: "Charities", path: "/dashboard/charities", icon: "charities" },
-    { name: "Campaigns", path: "/dashboard/campaigns", icon: "campaigns" },
-    { name: "Authority", path: "/dashboard/authority", icon: "authority" },
-    { name: "Beneficiaries", path: "/dashboard/beneficiaries", icon: "beneficiaries" },
-    { name: "Reports", path: "/dashboard/reports", icon: "reports" },
-    { name: "Settings", path: "/dashboard/settings", icon: "settings" },
-];
+import { useTranslation } from "react-i18next";
 
 const renderNavIcon = (icon) => {
     const cls = "h-5 w-5 shrink-0";
@@ -86,21 +75,37 @@ const renderNavIcon = (icon) => {
 
 const DashboardLayout = () => {
     const location = useLocation();
+    const { t, i18n } = useTranslation("dashboard");
+
+    const navItems = [
+        { name: t("nav_overview"), path: "/dashboard", icon: "home" },
+        { name: t("nav_donations"), path: "/dashboard/donations", icon: "heart" },
+        { name: t("nav_donors"), path: "/dashboard/donors", icon: "donors" },
+        { name: t("nav_charities"), path: "/dashboard/charities", icon: "charities" },
+        { name: t("nav_campaigns"), path: "/dashboard/campaigns", icon: "campaigns" },
+        { name: t("nav_authority"), path: "/dashboard/authority", icon: "authority" },
+        { name: t("nav_beneficiaries"), path: "/dashboard/beneficiaries", icon: "beneficiaries" },
+        { name: t("nav_reports"), path: "/dashboard/reports", icon: "reports" },
+        { name: t("nav_settings"), path: "/dashboard/settings", icon: "settings" },
+    ];
 
     const getPageTitle = () => {
-        if (location.pathname === "/dashboard") return "Dashboard";
+        if (location.pathname === "/dashboard") return t("dashboard");
         const found = navItems.find(
             (n) => n.path !== "/dashboard" && location.pathname.startsWith(n.path)
         );
-        return found ? found.name : "Dashboard";
+        return found ? found.name : t("dashboard");
+    };
+
+    const toggleLanguage = () => {
+        i18n.changeLanguage(i18n.resolvedLanguage === "en" ? "ar" : "en");
     };
 
     return (
         <div className="flex min-h-screen w-full bg-[#F4EFEA]">
-            {/* SIDEBAR */}
             <aside className="w-64 shrink-0 bg-[#6B2B2E] text-white flex flex-col">
                 <div className="px-6 pt-7 pb-8">
-                    <h1 className="text-2xl font-bold tracking-tight">Dashboard</h1>
+                    <h1 className="text-2xl font-bold tracking-tight">{t("dashboard")}</h1>
                 </div>
 
                 <nav className="flex-1 space-y-2 px-4 pb-8">
@@ -112,7 +117,7 @@ const DashboardLayout = () => {
 
                         return (
                             <NavLink
-                                key={item.name}
+                                key={item.path}
                                 to={item.path}
                                 end={item.path === "/dashboard"}
                                 className={`flex items-center gap-3.5 rounded-xl px-4 py-3 text-sm font-medium transition-colors ${
@@ -129,32 +134,29 @@ const DashboardLayout = () => {
                 </nav>
             </aside>
 
-            {/* MAIN AREA */}
             <div className="flex flex-1 flex-col min-w-0">
-                {/* TOP HEADER */}
                 <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-gray-200 bg-white px-6 lg:px-8">
-                    <h2 className="text-lg font-medium text-gray-800">
-                        {getPageTitle()}
-                    </h2>
+                    <h2 className="text-lg font-medium text-gray-800">{getPageTitle()}</h2>
 
                     <div className="flex items-center gap-4">
                         <button
                             type="button"
+                            onClick={toggleLanguage}
                             className="rounded-lg border border-gray-300 px-3 py-1 text-sm font-medium text-gray-800 hover:bg-gray-50"
                         >
-                            AR
+                            {t("lang_btn")}
                         </button>
 
                         <button
                             type="button"
-                            aria-label="Notifications"
+                            aria-label={t("notifications")}
                             className="relative text-gray-700 hover:text-[#6B2B2E]"
                         >
                             <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
                                 <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
                                 <path d="M13.7 21a2 2 0 0 1-3.4 0" />
                             </svg>
-                            <span className="absolute -right-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-red-500" />
+                            <span className="absolute -end-0.5 -top-0.5 h-2.5 w-2.5 rounded-full bg-red-500" />
                         </button>
 
                         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-[#6B2B2E] text-sm font-semibold text-white">
@@ -163,7 +165,6 @@ const DashboardLayout = () => {
                     </div>
                 </header>
 
-                {/* PAGE CONTENT */}
                 <main className="flex-1 p-6 lg:p-8">
                     <Outlet />
                 </main>

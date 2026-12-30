@@ -241,5 +241,48 @@ export const initialDashboardData = {
             aidReceived: "Yes",
             status: "Duplicate Flagged",
         },
+
+
     ],
+
+
+    reports: [
+        {
+            id: 1,
+            reportId: "#RPT-001",
+            campaign: "Health Aid",
+            generatedOn: "2025-08-01",
+            type: "Financial",
+            status: "Completed",
+        },
+        {
+            id: 2,
+            reportId: "#RPT-002",
+            campaign: "Education Fund",
+            generatedOn: "2025-08-05",
+            type: "Compliance",
+            status: "Completed",
+        },
+        {
+            id: 3,
+            reportId: "#RPT-003",
+            campaign: "Relief Packages",
+            generatedOn: "2025-08-10",
+            type: "Financial",
+            status: "In Progress",
+        },
+    ],
+
+    settings: {
+        profile: {
+            fullName: "",
+            email: "",
+            phone: "",
+        },
+        preferences: {
+            darkMode: false,
+            emailNotifications: true,
+            smsAlerts: false,
+        },
+    },
 };

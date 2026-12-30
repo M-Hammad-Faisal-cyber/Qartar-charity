@@ -1,8 +1,10 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { useDashboard } from "../../context/DashboardContext";
 import StatCard from "./StatCard";
 
-const DonationTrendsChart = ({ data }) => {
+const DonationTrendsChart = ({ data, tv }) => {
+    const { t } = useTranslation("dashboard");
     const width = 600;
     const height = 300;
     const padding = { top: 20, right: 30, bottom: 40, left: 60 };
@@ -17,7 +19,6 @@ const DonationTrendsChart = ({ data }) => {
         return { x, y, ...d };
     });
 
-    // Smooth cubic bezier path for the trend line
     const buildPath = (pts) => {
         if (pts.length === 0) return "";
         let path = `M ${pts[0].x} ${pts[0].y}`;
@@ -40,9 +41,8 @@ const DonationTrendsChart = ({ data }) => {
             viewBox={`0 0 ${width} ${height}`}
             className="h-auto w-full"
             role="img"
-            aria-label="Donation trends chart"
+            aria-label={t("chart_aria")}
         >
-            {/* Horizontal dashed grid lines */}
             {yTicks.map((tick) => {
                 const y = padding.top + chartH - (tick / maxVal) * chartH;
                 return (
@@ -69,7 +69,6 @@ const DonationTrendsChart = ({ data }) => {
                 );
             })}
 
-            {/* Vertical dashed grid lines */}
             {points.map((p) => (
                 <line
                     key={p.month}
@@ -83,51 +82,16 @@ const DonationTrendsChart = ({ data }) => {
                 />
             ))}
 
-            {/* Axes */}
-            <line
-                x1={padding.left}
-                y1={padding.top}
-                x2={padding.left}
-                y2={padding.top + chartH}
-                stroke="#9CA3AF"
-                strokeWidth="1.5"
-            />
-            <line
-                x1={padding.left}
-                y1={padding.top + chartH}
-                x2={width - padding.right}
-                y2={padding.top + chartH}
-                stroke="#9CA3AF"
-                strokeWidth="1.5"
-            />
+            <line x1={padding.left} y1={padding.top} x2={padding.left} y2={padding.top + chartH} stroke="#9CA3AF" strokeWidth="1.5" />
+            <line x1={padding.left} y1={padding.top + chartH} x2={width - padding.right} y2={padding.top + chartH} stroke="#9CA3AF" strokeWidth="1.5" />
 
-            {/* Curve */}
-            <path
-                d={buildPath(points)}
-                fill="none"
-                stroke="#6B2B2E"
-                strokeWidth="3"
-            />
+            <path d={buildPath(points)} fill="none" stroke="#6B2B2E" strokeWidth="3" />
 
-            {/* Points + X labels */}
             {points.map((p) => (
                 <g key={p.month}>
-                    <circle
-                        cx={p.x}
-                        cy={p.y}
-                        r="4.5"
-                        fill="#FFFFFF"
-                        stroke="#6B2B2E"
-                        strokeWidth="2.5"
-                    />
-                    <text
-                        x={p.x}
-                        y={height - 10}
-                        textAnchor="middle"
-                        className="fill-gray-700"
-                        fontSize="13"
-                    >
-                        {p.month}
+                    <circle cx={p.x} cy={p.y} r="4.5" fill="#FFFFFF" stroke="#6B2B2E" strokeWidth="2.5" />
+                    <text x={p.x} y={height - 10} textAnchor="middle" className="fill-gray-700" fontSize="13">
+                        {tv(p.month)}
                     </text>
                 </g>
             ))}
@@ -137,31 +101,31 @@ const DonationTrendsChart = ({ data }) => {
 
 const Overview = () => {
     const { dashboardData } = useDashboard();
+    const { t } = useTranslation("dashboard");
     const { stats, donationTrends, topCampaigns } = dashboardData.overview;
+
+    const tv = (val) =>
+        val ? t(`values.${val.toLowerCase().replace(/\s+/g, "_")}`, { defaultValue: val }) : "";
 
     return (
         <div className="space-y-6">
-            {/* 4 STAT CARDS */}
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 {stats.map((stat) => (
-                    <StatCard key={stat.id} label={stat.label} value={stat.value} />
+                    <StatCard key={stat.id} label={tv(stat.label)} value={tv(stat.value)} />
                 ))}
             </div>
 
-            {/* TRENDS + TOP CAMPAIGNS */}
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.5fr_1fr]">
-                {/* Donation Trends */}
                 <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
                     <h3 className="mb-4 text-lg font-medium text-gray-800">
-                        Donation Trends
+                        {t("donation_trends")}
                     </h3>
-                    <DonationTrendsChart data={donationTrends} />
+                    <DonationTrendsChart data={donationTrends} tv={tv} />
                 </div>
 
-                {/* Top Campaigns */}
                 <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
                     <h3 className="mb-5 text-lg font-medium text-gray-800">
-                        Top Campaigns
+                        {t("top_campaigns")}
                     </h3>
 
                     <ul className="space-y-4">
@@ -170,7 +134,7 @@ const Overview = () => {
                                 key={campaign.id}
                                 className="flex items-center justify-between text-sm text-gray-800 sm:text-base"
                             >
-                                <span>{campaign.name}</span>
+                                <span>{tv(campaign.name)}</span>
                                 <span className="font-medium">{campaign.amount}</span>
                             </li>
                         ))}

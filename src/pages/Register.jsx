@@ -1,7 +1,12 @@
-import React, { useState } from "react";
+import React, { useState ,useContext } from "react";
 import { NavLink } from "react-router-dom";
+import { AppDataContext } from "../context/AppDataContext";
+
 
 const Register = () => {
+
+  const {loginRegisterData } = useContext(AppDataContext)
+
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -100,7 +105,7 @@ const Register = () => {
         {/* Card Header */}
         <div className="bg-[#F3E8EB] px-4 py-4 text-center sm:py-5">
           <h1 data-aos="fade-up" className="font-serif text-2xl font-bold text-[#111C2D] sm:text-3xl">
-            Create Hope Today
+            {loginRegisterData.createHope}
           </h1>
         </div>
 
@@ -115,7 +120,7 @@ const Register = () => {
                 htmlFor="fullName"
                 className="mb-1 block text-sm font-semibold text-[#111C2D] sm:text-base"
               >
-                Full Name
+                {loginRegisterData.fullName}
               </label>
 
               <div className="flex items-center gap-3 rounded-lg border border-gray-400 px-3 py-3 focus-within:border-[#94183D] focus-within:ring-1 focus-within:ring-[#94183D]/20">
@@ -133,7 +138,7 @@ const Register = () => {
                   name="fullName"
                   value={formData.fullName}
                   onChange={handleChange}
-                  placeholder="Enter your full name"
+                  placeholder={loginRegisterData.fullNamePlaceholder}
                   autoComplete="name"
                   className="w-full bg-transparent text-sm text-[#111C2D] outline-none placeholder:text-gray-500 sm:text-base"
                 />
@@ -153,7 +158,7 @@ const Register = () => {
                 htmlFor="email"
                 className="mb-1 block text-sm font-semibold text-[#111C2D] sm:text-base"
               >
-                Email Address
+                {loginRegisterData.emailAddress}
               </label>
 
               <div className="flex items-center gap-3 rounded-lg border border-gray-400 px-3 py-3 focus-within:border-[#94183D] focus-within:ring-1 focus-within:ring-[#94183D]/20">
@@ -168,7 +173,7 @@ const Register = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="Enter your email"
+                  placeholder={loginRegisterData.emailPlaceholder}
                   autoComplete="email"
                   className="w-full bg-transparent text-sm text-[#111C2D] outline-none placeholder:text-gray-500 sm:text-base"
                 />
@@ -188,7 +193,7 @@ const Register = () => {
                 htmlFor="password"
                 className="mb-1 block text-sm font-semibold text-[#111C2D] sm:text-base"
               >
-                Password
+                {loginRegisterData.password}
               </label>
 
               <div className="flex items-center gap-3 rounded-lg border border-gray-400 px-3 py-3 focus-within:border-[#94183D] focus-within:ring-1 focus-within:ring-[#94183D]/20">
@@ -206,7 +211,7 @@ const Register = () => {
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  placeholder="Enter your password"
+                  placeholder={loginRegisterData.passwordPlaceholder}
                   autoComplete="new-password"
                   className="w-full bg-transparent text-sm text-[#111C2D] outline-none placeholder:text-gray-500 sm:text-base"
                 />
@@ -244,7 +249,7 @@ const Register = () => {
                 htmlFor="confirmPassword"
                 className="mb-1 block text-sm font-semibold text-[#111C2D] sm:text-base"
               >
-                Confirm Password
+                {loginRegisterData.confirmPassword}
               </label>
 
               <div className="flex items-center gap-3 rounded-lg border border-gray-400 px-3 py-3 focus-within:border-[#94183D] focus-within:ring-1 focus-within:ring-[#94183D]/20">
@@ -262,7 +267,7 @@ const Register = () => {
                   name="confirmPassword"
                   value={formData.confirmPassword}
                   onChange={handleChange}
-                  placeholder="Confirm your password"
+                  placeholder={loginRegisterData.confirmPasswordPlaceholder}
                   autoComplete="new-password"
                   className="w-full bg-transparent text-sm text-[#111C2D] outline-none placeholder:text-gray-500 sm:text-base"
                 />
@@ -304,18 +309,18 @@ const Register = () => {
               type="submit"
               className="w-full rounded-md bg-gradient-to-r from-[#94183D] to-[#650F29] py-3 text-base font-semibold text-white shadow-md transition duration-300 hover:opacity-90"
             >
-              Sign Up
+              {loginRegisterData.signUp}
             </button>
           </form>
 
           {/* Login Link */}
           <p className="mt-6 text-center text-sm text-[#111C2D] sm:text-base">
-            Already have an account?{" "}
+            {loginRegisterData.alreadyAccount}{" "}
             <NavLink
               to="/login"
               className="font-semibold hover:text-[#94183D]"
             >
-              Login
+              {loginRegisterData.loginLink}
             </NavLink>
           </p>
         </div>

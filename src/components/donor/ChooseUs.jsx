@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 import { AppDataContext } from "../../context/AppDataContext";
 
 const ChooseUs = () => {
-    const { chooseusData } =
-        useContext(AppDataContext);
+    const { chooseusData , donorPageData } = useContext(AppDataContext);
 
     // Process icons
     const renderIcon = (icon) => {
@@ -86,18 +85,18 @@ const ChooseUs = () => {
 
                         <span className="inline-flex items-center gap-2 rounded-full bg-[#FCE8F0] px-3 py-2 text-lg font-light text-[#A52655]">
                             <span className="text-xl">♡</span>
-                            Trust & Transparency
+                            {donorPageData.section5Badge }
                         </span>
 
                         <h2 className="mt-5 text-3xl font-bold leading-tight text-[#1D2939] sm:text-4xl">
-                            Why Choose{" "}
+                            {donorPageData.section5Heading}{" "}
                             <span className="text-[#A52655]">
-                                Us?
+                               {donorPageData.section5SubHeading}
                             </span>
                         </h2>
 
                         <p className="mx-auto mt-3 max-w-4xl text-lg leading-9 tracking-normal text-gray-600 sm:text-xl sm:leading-7">
-                            We are committed to building trust by ensuring transparency, compliance, and security in every step of the donation process.
+                            {donorPageData.section5Description}
                         </p>
                     </div>
 
@@ -150,11 +149,11 @@ const ChooseUs = () => {
                             {/* CTA Text */}
                             <div>
                                 <h3 className="text-xl font-bold text-[#1D2939] sm:text-2xl">
-                                    Ready to Make a Difference?
+                                    {donorPageData.lowerCardHeading}
                                 </h3>
 
                                 <p className="mt-1 text-sm text-gray-600 sm:text-base">
-                                    Your donation can change lives today.
+                                    {donorPageData.lowerCardDescription}
                                 </p>
                             </div>
 
@@ -165,7 +164,7 @@ const ChooseUs = () => {
                             to="/donate"
                             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-[#A52655] px-7 py-3 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#8F1F49] hover:shadow-lg sm:text-base"
                         >
-                            Donate Now
+                            {donorPageData.lowerCardBtn}
 
                             <svg
                                 viewBox="0 0 24 24"

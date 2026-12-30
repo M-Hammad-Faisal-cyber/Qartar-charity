@@ -1,22 +1,11 @@
-// import React from 'react'
-
-// const Login = () => {
-//   return (
-//     <div>
-//       <h1>login</h1>
-//     </div>
-//   )
-// }
-
-// export default Login
-
-
-
-
-import React, { useState } from "react";
+import React, { useState , useContext  } from "react";
 import { NavLink } from "react-router-dom";
-
+import { AppDataContext } from "../context/AppDataContext";
+ 
 const Login = () => {
+
+  const { loginRegisterData } = useContext(AppDataContext)
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -66,8 +55,7 @@ const Login = () => {
 
     if (!validateForm()) return;
 
-    // Save non-sensitive login information.
-    // Never store passwords in localStorage in a real application.
+    // not storing the sensitive data in the website
     const loginData = {
       email: formData.email.trim(),
       loginStatus: "Validated",
@@ -91,7 +79,7 @@ const Login = () => {
         {/* Card Header */}
         <div className="bg-[#F3E8EB] px-5 py-5 text-center sm:py-5">
           <h1 data-aos="fade-up" className="font-serif text-2xl font-bold text-[#111C2D] sm:text-3xl">
-            Join The Movement
+            {loginRegisterData.joinMovement}
           </h1>
         </div>
 
@@ -103,7 +91,7 @@ const Login = () => {
             {/* Email Field */}
             <div>
               <label data-aos="fade-up-left" className="mb-2 mt-2 block text-sm font-semibold text-[#111C2D] sm:text-base">
-                Email Address
+                 {loginRegisterData.emailAddress}
               </label>
 
               <div className="flex items-center gap-3 rounded-lg border border-gray-400 px-3 py-2.5 focus-within:border-[#94183D]">
@@ -122,7 +110,7 @@ const Login = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="Enter your email"
+                  placeholder={loginRegisterData.emailPlaceholder}
                   className="w-full bg-transparent text-sm text-[#111C2D] outline-none placeholder:text-gray-500 sm:text-base"
                 />
               </div>
@@ -137,7 +125,7 @@ const Login = () => {
             {/* Password Field */}
             <div>
               <label data-aos="fade-up-left" className="mb-2 mt-2 block text-sm font-semibold text-[#111C2D] sm:text-base">
-                Password
+                {loginRegisterData.password}
               </label>
 
               <div className="flex items-center gap-3 rounded-lg border border-gray-400 px-3 py-2.5 focus-within:border-[#94183D]">
@@ -160,7 +148,7 @@ const Login = () => {
                   name="password"
                   value={formData.password}
                   onChange={handleChange}
-                  placeholder="Enter your password"
+                  placeholder={loginRegisterData.passwordPlaceholder}
                   className="w-full bg-transparent text-sm text-[#111C2D] outline-none placeholder:text-gray-500 sm:text-base"
                 />
 
@@ -206,7 +194,7 @@ const Login = () => {
                 to="/forgot-password"
                 className="text-sm text-[#111C2D] transition-colors hover:text-[#94183D]"
               >
-                Forgot Password?
+                {loginRegisterData.forgotPassword}
               </NavLink>
             </div>
 
@@ -215,19 +203,19 @@ const Login = () => {
               type="submit"
               className="w-full rounded-md bg-gradient-to-r from-[#94183D] to-[#650F29] py-2.5 text-sm font-semibold text-white shadow-md transition duration-300 hover:opacity-90 sm:text-base"
             >
-              Login
+              {loginRegisterData.login}
             </button>
 
           </form>
 
           {/* Sign Up */}
           <p className="mt-5 text-center text-sm text-[#111C2D] sm:text-base">
-            Don't have an account?{" "}
+            {loginRegisterData.noAccount}{" "}
             <NavLink
               to="/register"
               className="font-semibold hover:text-[#94183D]"
             >
-              Sign Up
+              {loginRegisterData.signUp}
             </NavLink>
           </p>
 

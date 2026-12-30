@@ -3,7 +3,7 @@ import React, { useContext } from "react";
 import { AppDataContext } from "../../context/AppDataContext";
 
 const DonationTransparency = () => {
-  const { transparencyData, impactVideosData } =
+  const { transparencyData, impactVideosData , donorPageData } =
     useContext(AppDataContext);
 
   // Process icons
@@ -84,20 +84,18 @@ const DonationTransparency = () => {
 
             <span className="inline-flex items-center gap-2 rounded-full bg-[#FCE8F0] px-3 py-2 text-lg font-light text-[#A52655]">
               <span className="text-xl">♡</span>
-              Transparent Process
+              {donorPageData.section3Badge }
             </span>
 
             <h2 className="mt-5 text-3xl font-bold leading-tight text-[#1D2939] sm:text-4xl">
-              What Happens With Your{" "}
+              {donorPageData.section3Heading}{" "}
               <span className="text-[#A52655]">
-                Donation?
+                {donorPageData.section3SubHeading}
               </span>
             </h2>
 
             <p className="mx-auto mt-3 max-w-4xl text-lg leading-9 tracking-normal text-gray-600 sm:text-xl sm:leading-7">
-              Every contribution goes through a carefully
-              managed process to ensure maximum impact and
-              transparency.
+              {donorPageData.section3Description}
             </p>
           </div>
 
@@ -145,19 +143,18 @@ const DonationTransparency = () => {
 
             <span className="inline-flex items-center gap-2 rounded-full bg-[#FCE8F0] px-3 py-2 text-lg font-light text-[#A52655]">
               <span>▣</span>
-              See Our Impact
+              {donorPageData.section4Badge}
             </span>
 
             <h2 className="mt-5 text-3xl font-bold leading-tight text-[#1D2939] sm:text-4xl">
-              Witness the{" "}
+              {donorPageData.section4Heading}{" "}
               <span className="text-[#A52655]">
-                Difference
+                {donorPageData.section4SubHeading}
               </span>
             </h2>
 
             <p className="mx-auto mt-3 max-w-4xl text-md leading-6 text-gray-600 sm:text-lg sm:leading-7">
-              Watch these videos to see how your donations
-              transform lives and communities.
+              {donorPageData.section4Description}
             </p>
           </div>
 

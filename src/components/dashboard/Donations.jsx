@@ -1,69 +1,71 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useDashboard } from "../../context/DashboardContext";
 
 const Donations = () => {
-    const { dashboardData, updateData } = useDashboard();
+    const { dashboardData } = useDashboard();
+    const { t } = useTranslation("dashboard");
     const [filter, setFilter] = useState("All");
 
-    const filteredDonations =
+    const donations =
         filter === "All"
             ? dashboardData.donations
-            : dashboardData.donations.filter((d) => d.status === filter);
+            : dashboardData.donations.filter((donation) => donation.status === filter);
+
+    const tv = (value) =>
+        value
+            ? t(`values.${value.toLowerCase().replace(/\s+/g, "_")}`, {
+                  defaultValue: value,
+              })
+            : "";
 
     const handleFilter = (status) => {
-        const nextFilter = filter === status ? "All" : status;
-        setFilter(nextFilter);
-
-        const result =
-            nextFilter === "All"
-                ? dashboardData.donations
-                : dashboardData.donations.filter((d) => d.status === nextFilter);
-
-        console.log(`Donation filter applied: ${nextFilter}`, result);
+        setFilter((currentFilter) => (currentFilter === status ? "All" : status));
     };
 
     return (
         <div className="space-y-6">
-            <h1 className="text-2xl font-bold text-[#4A2E2B]">Donations</h1>
+            <h1 className="text-2xl font-bold text-[#4A2E2B]">
+                {t("donations_title")}
+            </h1>
 
-            {/* Donation Transactions Table */}
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
                 <h2 className="mb-5 text-lg font-medium text-gray-800">
-                    Donation Transactions
+                    {t("donation_transactions")}
                 </h2>
 
                 <div className="overflow-x-auto rounded-xl">
-                    <table className="w-full border-collapse text-left text-sm">
+                    <table className="w-full border-collapse text-start text-sm">
                         <thead>
                             <tr className="bg-[#6B2B2E] text-white">
-                                <th className="px-4 py-3.5 font-semibold">Txn ID</th>
-                                <th className="px-4 py-3.5 font-semibold">Donor Name</th>
-                                <th className="px-4 py-3.5 font-semibold">Campaign</th>
-                                <th className="px-4 py-3.5 font-semibold">Amount</th>
-                                <th className="px-4 py-3.5 font-semibold">Payment Method</th>
-                                <th className="px-4 py-3.5 font-semibold">Date</th>
-                                <th className="px-4 py-3.5 font-semibold">Status</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("txn_id")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("donor_name")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("campaign")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("amount")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("payment_method")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("date")}</th>
+                                <th className="px-4 py-3.5 font-semibold">{t("status")}</th>
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-300/60">
-                            {filteredDonations.map((txn, idx) => (
+                            {donations.map((donation, index) => (
                                 <tr
-                                    key={txn.id}
-                                    className={idx % 2 === 0 ? "bg-[#F7F3F0]" : "bg-white"}
+                                    key={donation.id}
+                                    className={index % 2 === 0 ? "bg-[#F7F3F0]" : "bg-white"}
                                 >
-                                    <td className="px-4 py-4 text-gray-700">{txn.txnId}</td>
-                                    <td className="px-4 py-4 text-gray-700">{txn.donorName}</td>
-                                    <td className="px-4 py-4 text-gray-700">{txn.campaign}</td>
-                                    <td className="px-4 py-4 text-gray-700">{txn.amount}</td>
-                                    <td className="px-4 py-4 text-gray-700">{txn.paymentMethod}</td>
-                                    <td className="px-4 py-4 text-gray-700">{txn.date}</td>
-                                    <td className="px-4 py-4 text-gray-700">{txn.status}</td>
+                                    <td className="px-4 py-4 text-gray-700">{donation.txnId}</td>
+                                    <td className="px-4 py-4 text-gray-700">{tv(donation.donorName)}</td>
+                                    <td className="px-4 py-4 text-gray-700">{tv(donation.campaign)}</td>
+                                    <td className="px-4 py-4 text-gray-700">{donation.amount}</td>
+                                    <td className="px-4 py-4 text-gray-700">{tv(donation.paymentMethod)}</td>
+                                    <td className="px-4 py-4 text-gray-700">{donation.date}</td>
+                                    <td className="px-4 py-4 text-gray-700">{tv(donation.status)}</td>
                                 </tr>
                             ))}
-                            {filteredDonations.length === 0 && (
+                            {donations.length === 0 && (
                                 <tr>
                                     <td colSpan="7" className="px-4 py-6 text-center text-gray-500">
-                                        No donations match this filter.
+                                        {t("no_donations")}
                                     </td>
                                 </tr>
                             )}
@@ -72,48 +74,29 @@ const Donations = () => {
                 </div>
             </div>
 
-            {/* Filter Donations */}
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
                 <h2 className="mb-4 text-lg font-medium text-gray-800">
-                    Filter Donations
+                    {t("filter_donations")}
                 </h2>
 
                 <div className="flex flex-wrap gap-4">
-                    <button
-                        type="button"
-                        onClick={() => handleFilter("Completed")}
-                        className={`rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition ${
-                            filter === "Completed"
-                                ? "bg-[#1D63ED] ring-2 ring-[#1D63ED] ring-offset-2"
-                                : "bg-[#1D63ED] hover:opacity-90"
-                        }`}
-                    >
-                        Show Completed
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={() => handleFilter("Pending")}
-                        className={`rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition ${
-                            filter === "Pending"
-                                ? "bg-[#F5B400] ring-2 ring-[#F5B400] ring-offset-2"
-                                : "bg-[#F5B400] hover:opacity-90"
-                        }`}
-                    >
-                        Show Pending
-                    </button>
-
-                    <button
-                        type="button"
-                        onClick={() => handleFilter("Failed")}
-                        className={`rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition ${
-                            filter === "Failed"
-                                ? "bg-[#E11D1D] ring-2 ring-[#E11D1D] ring-offset-2"
-                                : "bg-[#E11D1D] hover:opacity-90"
-                        }`}
-                    >
-                        Show Failed
-                    </button>
+                    {[
+                        { status: "Completed", label: "show_completed", color: "bg-[#1D63ED]", ring: "ring-[#1D63ED]" },
+                        { status: "Pending", label: "show_pending", color: "bg-[#F5B400]", ring: "ring-[#F5B400]" },
+                        { status: "Failed", label: "show_failed", color: "bg-[#E11D1D]", ring: "ring-[#E11D1D]" },
+                    ].map(({ status, label, color, ring }) => (
+                        <button
+                            key={status}
+                            type="button"
+                            onClick={() => handleFilter(status)}
+                            aria-pressed={filter === status}
+                            className={`rounded-lg px-5 py-2.5 text-sm font-semibold text-white transition ${color} ${
+                                filter === status ? `ring-2 ring-offset-2 ${ring}` : "hover:opacity-90"
+                            }`}
+                        >
+                            {t(label)}
+                        </button>
+                    ))}
                 </div>
             </div>
         </div>

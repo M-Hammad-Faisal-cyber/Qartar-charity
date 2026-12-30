@@ -1,9 +1,12 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Link, NavLink } from "react-router-dom";
 import ContactHero from "../components/contact/ContactHero";
 import ContactMap from "../components/contact/ContactMap";
+import { AppDataContext } from "../context/AppDataContext";
 
 const ContactSection = () => {
+  const { contactData } = useContext(AppDataContext);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -53,6 +56,9 @@ const ContactSection = () => {
     });
   };
 
+  if (!contactData) return null;
+  const { section, form, info, support } = contactData;
+
   return (
     <>
       <ContactHero />
@@ -61,11 +67,11 @@ const ContactSection = () => {
         {/* Section Heading */}
         <div className="mx-auto mb-16 max-w-4xl text-center">
           <h2 data-aos="fade-down" className="mb-4 text-3xl font-bold text-[#111827] sm:text-4xl">
-            Get In Touch
+            {section.heading}
           </h2>
 
           <p data-aos="fade-up" className="text-base leading-7 text-gray-500 sm:text-lg">
-            We'd love to hear from you. Reach out to us with any questions or inquiries.
+            {section.subtitle}
           </p>
         </div>
 
@@ -76,7 +82,7 @@ const ContactSection = () => {
           <div data-aos="fade-up" className="overflow-hidden rounded-xl bg-white shadow-lg">
 
             {/* Form Header */}
-            <div  className="bg-gradient-to-r from-[#94183D] to-[#690F2D] px-6 py-6 sm:px-8">
+            <div className="bg-gradient-to-r from-[#94183D] to-[#690F2D] px-6 py-6 sm:px-8">
               <h3 className="flex items-center gap-3 text-xl font-semibold text-white">
                 <svg
                   viewBox="0 0 24 24"
@@ -85,11 +91,11 @@ const ContactSection = () => {
                 >
                   <path d="M21.5 2.5 2.8 10.1c-1.1.4-1.1 1.9 0 2.3l7.1 2.3 2.3 7.1c.4 1.1 1.9 1.1 2.3 0l7.6-18.7c.3-.7.1-1.1-.6-.6ZM11 13l7-7-5.5 8.5-.8 3.2L11 13Z" />
                 </svg>
-                Send us a Message
+                {form.title}
               </h3>
 
               <p className="mt-2 text-sm text-pink-100 sm:text-base">
-                We'll respond as soon as possible
+                {form.subtitle}
               </p>
             </div>
 
@@ -114,7 +120,7 @@ const ContactSection = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Your Full Name"
+                  placeholder={form.namePlaceholder}
                   required
                   className="w-full rounded-lg border border-gray-200 py-3 pl-12 pr-4 text-sm outline-none transition focus:border-[#94183D] sm:text-base"
                 />
@@ -135,7 +141,7 @@ const ContactSection = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  placeholder="Your Email Address"
+                  placeholder={form.emailPlaceholder}
                   required
                   className="w-full rounded-lg border border-gray-200 py-3 pl-12 pr-4 text-sm outline-none transition focus:border-[#94183D] sm:text-base"
                 />
@@ -150,19 +156,19 @@ const ContactSection = () => {
                 className="w-full rounded-lg border border-gray-200 bg-white px-4 py-3 text-sm text-gray-700 outline-none transition focus:border-[#94183D] sm:text-base"
               >
                 <option value="" disabled>
-                  Choose a Topics
+                  {form.topicPlaceholder}
                 </option>
-                <option value="General Inquiry">General Inquiry</option>
-                <option value="Donation Support">Donation Support</option>
-                <option value="Campaign Information">Campaign Information</option>
-                <option value="Technical Support">Technical Support</option>
-                <option value="Other">Other</option>
+                {form.topics.map((topic) => (
+                  <option key={topic.value} value={topic.value}>
+                    {topic.label}
+                  </option>
+                ))}
               </select>
 
               {/* Subject */}
               <div className="relative">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 font-serif text-xl font-bold text-gray-400">
-                  H
+                  {form.subjectIcon}
                 </span>
 
                 <input
@@ -170,7 +176,7 @@ const ContactSection = () => {
                   name="subject"
                   value={formData.subject}
                   onChange={handleChange}
-                  placeholder="Subject"
+                  placeholder={form.subjectPlaceholder}
                   required
                   className="w-full rounded-lg border border-gray-200 py-3 pl-12 pr-4 text-sm outline-none transition focus:border-[#94183D] sm:text-base"
                 />
@@ -181,7 +187,7 @@ const ContactSection = () => {
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Your Message"
+                placeholder={form.messagePlaceholder}
                 rows="5"
                 required
                 className="w-full resize-y rounded-lg border border-gray-200 px-4 py-3 text-sm outline-none transition focus:border-[#94183D] sm:text-base"
@@ -199,7 +205,7 @@ const ContactSection = () => {
                 >
                   <path d="M21.5 2.5 2.8 10.1c-1.1.4-1.1 1.9 0 2.3l7.1 2.3 2.3 7.1c.4 1.1 1.9 1.1 2.3 0l7.6-18.7c.3-.7.1-1.1-.6-.6ZM11 13l7-7-5.5 8.5-.8 3.2L11 13Z" />
                 </svg>
-                Send Message
+                {form.submitButton}
               </button>
 
             </form>
@@ -209,7 +215,7 @@ const ContactSection = () => {
           <div className="space-y-8">
 
             {/* Contact Information Card */}
-            <div data-aos="zoom-in-left"  className="rounded-xl bg-white p-6 shadow-lg sm:p-8">
+            <div data-aos="zoom-in-left" className="rounded-xl bg-white p-6 shadow-lg sm:p-8">
 
               <h3 className="flex items-center gap-3 border-b border-gray-200 pb-4 text-xl font-bold text-[#111827]">
                 <svg
@@ -219,7 +225,7 @@ const ContactSection = () => {
                 >
                   <path d="M12 2a8 8 0 0 0-8 8c0 5.5 8 12 8 12s8-6.5 8-12a8 8 0 0 0-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z" />
                 </svg>
-                Contact Information
+                {info.title}
               </h3>
 
               <div className="space-y-6 pt-6">
@@ -234,16 +240,16 @@ const ContactSection = () => {
 
                   <div>
                     <h4 className="text-base font-semibold text-gray-900">
-                      Email
+                      {info.email.label}
                     </h4>
                     <Link
-                      to="mailto:support@charity.org"
+                      to={info.email.href}
                       className="text-sm text-gray-600 hover:text-[#94183D] sm:text-base"
                     >
-                      support@charity.org
+                      {info.email.value}
                     </Link>
                     <p className="mt-1 text-sm text-gray-500">
-                      Typically replies within 24 hours
+                      {info.email.note}
                     </p>
                   </div>
                 </div>
@@ -258,16 +264,16 @@ const ContactSection = () => {
 
                   <div>
                     <h4 className="text-base font-semibold text-gray-900">
-                      Phone
+                      {info.phone.label}
                     </h4>
                     <Link
-                      to="tel:+1234567890"
+                      to={info.phone.href}
                       className="text-sm text-gray-600 hover:text-[#94183D] sm:text-base"
                     >
-                      +123 456 7890
+                      {info.phone.value}
                     </Link>
                     <p className="mt-1 text-sm text-gray-500">
-                      WhatsApp Available (9AM - 5PM)
+                      {info.phone.note}
                     </p>
                   </div>
                 </div>
@@ -282,13 +288,13 @@ const ContactSection = () => {
 
                   <div>
                     <h4 className="text-base font-semibold text-gray-900">
-                      Office
+                      {info.office.label}
                     </h4>
                     <p className="text-sm text-gray-600 sm:text-base">
-                      123 Charity Street, City, Country
+                      {info.office.address}
                     </p>
                     <p className="mt-1 text-sm text-gray-500">
-                      Visit by appointment only
+                      {info.office.note}
                     </p>
                   </div>
                 </div>
@@ -307,13 +313,13 @@ const ContactSection = () => {
                 >
                   <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 17a1.2 1.2 0 1 1 0-2.4A1.2 1.2 0 0 1 12 19Zm1.5-5.5c-.8.6-1 1-1 2h-2c0-2 .5-2.8 1.8-3.8.8-.6 1.2-1 1.2-1.8a1.5 1.5 0 0 0-3 0h-2a3.5 3.5 0 0 1 7 0c0 1.6-.8 2.5-2 3.6Z" />
                 </svg>
-                Quick Support
+                {support.title}
               </h3>
 
               <div className="space-y-7 pt-6">
 
                 {/* Download Receipts */}
-                <NavLink to="" className="flex items-center gap-4">
+                <NavLink to={support.items[0].path} className="flex items-center gap-4">
                   <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-pink-100 text-[#94183D]">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="size-5">
                       <path d="M6 2h9l5 5v15H6V2Zm8 1v5h5M9 12h8v1H9v-1Zm0 3h8v1H9v-1Zm0 3h6v1H9v-1Z" />
@@ -322,16 +328,16 @@ const ContactSection = () => {
 
                   <div>
                     <h4 className="text-base font-semibold text-gray-900 transition-colors hover:text-[#94183D]">
-                      Download Receipts
+                      {support.items[0].title}
                     </h4>
                     <p className="text-sm text-gray-500">
-                      Access your donation records
+                      {support.items[0].description}
                     </p>
                   </div>
                 </NavLink>
 
                 {/* Donation History */}
-                <NavLink to="" className="flex items-center gap-4">
+                <NavLink to={support.items[1].path} className="flex items-center gap-4">
                   <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-pink-100 text-[#94183D]">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="size-5">
                       <path d="M4 5a8 8 0 0 1 13.5 5.7 7.8 7.8 0 0 1-1.2 4.1L20 19l-5.1-1.3A8 8 0 1 1 4 5Zm15 6a5 5 0 0 1-1 3l3 3-4.5-1a6 6 0 0 1-2 .7A8 8 0 0 0 19 11Z" />
@@ -340,16 +346,16 @@ const ContactSection = () => {
 
                   <div>
                     <h4 className="text-base font-semibold text-gray-900 transition-colors hover:text-[#94183D]">
-                      Donation History / FAQs
+                      {support.items[1].title}
                     </h4>
                     <p className="text-sm text-gray-500">
-                      View your contributions and common questions
+                      {support.items[1].description}
                     </p>
                   </div>
                 </NavLink>
 
                 {/* FAQs */}
-                <NavLink to="" className="flex items-center gap-4">
+                <NavLink to={support.items[2].path} className="flex items-center gap-4">
                   <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-pink-100 text-[#94183D]">
                     <svg viewBox="0 0 24 24" fill="currentColor" className="size-5">
                       <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 17a1.2 1.2 0 1 1 0-2.4A1.2 1.2 0 0 1 12 19Zm1.5-5.5c-.8.6-1 1-1 2h-2c0-2 .5-2.8 1.8-3.8.8-.6 1.2-1 1.2-1.8a1.5 1.5 0 0 0-3 0h-2a3.5 3.5 0 0 1 7 0c0 1.6-.8 2.5-2 3.6Z" />
@@ -358,10 +364,10 @@ const ContactSection = () => {
 
                   <div>
                     <h4 className="text-base font-semibold text-gray-900 transition-colors hover:text-[#94183D]">
-                      Need Help? Visit FAQs
+                      {support.items[2].title}
                     </h4>
                     <p className="text-sm text-gray-500">
-                      Find answers to common questions
+                      {support.items[2].description}
                     </p>
                   </div>
                 </NavLink>
@@ -379,4 +385,3 @@ const ContactSection = () => {
 };
 
 export default ContactSection;
-
