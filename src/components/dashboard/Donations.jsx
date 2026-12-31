@@ -159,7 +159,7 @@ const Donations = () => {
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder={t("search_placeholder", "Search transactions...")}
+                            placeholder={t("search_transactions")}
                             aria-label={t("search_placeholder", "Search transactions...")}
                             className="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-9 pr-9 text-sm outline-none focus:border-[#6B2B2E]"
                         />

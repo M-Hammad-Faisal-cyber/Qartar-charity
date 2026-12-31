@@ -132,6 +132,27 @@ export default {
     data_settings_desc_2: ".",
     reset_btn: "إعادة تعيين بيانات لوحة التحكم",
 
+
+
+    brand: "قطر الخيرية",
+    heading: "ضاعف رسالتك. أشعل الأمل.",
+    description:
+        "تصل كل حملة تطلقها إلى آلاف المتبرعين الموثقين في جميع أنحاء قطر عبر قنوات معتمدة من هيئة تنظيم الأعمال الخيرية (RACA) ومتكاملة مع منصة سندي.",
+    footerText: "معاً، لنبنِ غداً أكثر كرماً وعطاءً.",
+    search_campaigns: "ابحث عن الحملات...",
+    search_donors: "ابحث عن المتبرعين...",
+    search_transactions: "ابحث عن المعاملات...",
+
+
+    beneficiary_banner_heading: "امنح الأمل لمن هم في أمس الحاجة إليه.",
+    beneficiary_banner_description:
+        "يتم التحقق من كل مستفيد تسجله عبر منصة سندي الوطنية القطرية، مما يضمن وصول المساعدات إلى من يحتاجونها حقاً.",
+    beneficiary_banner_description_strong:
+        "معاً، لنضمن ألا تُترك أي أسرة خلف الركب.",
+    search_beneficiaries: "ابحث عن المستفيدين...",
+
+
+
     // Translated values from dashboardData.js
     values: {
         // Stats labels

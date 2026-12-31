@@ -125,9 +125,7 @@ const Beneficiaries = () => {
                 {t("beneficiaries_title")}
             </h1>
 
-            {/* ==========================================================
-                BRANDED QATAR CHARITY BANNER — matches Manage Campaigns
-               ========================================================== */}
+            {/* BRANDED QATAR CHARITY BANNER — matches Manage Campaigns  */}
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#6B2B2E] via-[#7D2B2E] to-[#4A2E2B] p-6 text-white shadow-lg sm:p-8">
 
                 {/* Decorative circles */}
@@ -152,28 +150,19 @@ const Beneficiaries = () => {
                             >
                                 <path d="M12 21s-6-4.35-9-7.5C.5 11 1.5 7 5 7c2 0 3.5 1.2 4 2.5C9.5 8.2 11 7 13 7c3.5 0 4.5 4 2 6.5-3 3.15-9 7.5-9 7.5Z" />
                             </svg>
-                            {t("banner_badge", "Qatar Charity")}
+                            {t("brand")}
                         </span>
 
                         {/* Heading */}
                         <h2 className="mt-3 text-xl font-bold leading-tight sm:text-2xl lg:text-3xl">
-                            {t(
-                                "beneficiary_banner_heading",
-                                "Bring Hope to Those Who Need It Most."
-                            )}
+                            {t("beneficiary_banner_heading")}
                         </h2>
 
                         {/* Description */}
                         <p className="mt-2.5 text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
-                            {t(
-                                "beneficiary_banner_description",
-                                "Every beneficiary you register is verified through Qatar's national Sandi platform, ensuring aid reaches those who truly need it most."
-                            )}{" "}
+                            {t("beneficiary_banner_description")}{" "}
                             <span className="font-semibold text-white">
-                                {t(
-                                    "beneficiary_banner_description_strong",
-                                    "Together, let's ensure no family is left behind."
-                                )}
+                                {t("beneficiary_banner_description_strong")}
                             </span>
                         </p>
                     </div>
@@ -227,7 +216,7 @@ const Beneficiaries = () => {
                 </div>
             </div>
 
-            {/* ---------------- SANDI SYNCED BENEFICIARIES ---------------- */}
+            {/*  SANDI SYNCED BENEFICIARIES  */}
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
 
                 {/* Header row — heading + search */}
@@ -255,7 +244,7 @@ const Beneficiaries = () => {
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder={t("search_beneficiaries", "Search beneficiaries...")}
+                            placeholder={t("search_beneficiaries")}
                             aria-label={t("search_beneficiaries", "Search beneficiaries...")}
                             className="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-9 pr-9 text-sm outline-none focus:border-[#6B2B2E]"
                         />

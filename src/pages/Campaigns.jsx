@@ -11,7 +11,6 @@ const Campaigns = () => {
       <HowItWorks />
       <CampaignsList />
       <TestimonialsCta />
-      <h1>Compaigns</h1>
     </div>
   )
 }

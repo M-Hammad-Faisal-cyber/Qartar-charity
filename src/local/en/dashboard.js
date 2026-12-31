@@ -132,6 +132,24 @@ export default {
     data_settings_desc_2: ".",
     reset_btn: "Reset Dashboard Data",
 
+
+    brand: "Qatar Charity",
+    heading: "Amplify Your Mission. Ignite Hope.",
+    description:
+        "Every campaign you launch reaches thousands of verified donors across Qatar through RACA-approved, Sandi-integrated channels.",
+    footerText: "Together, let's build a more generous tomorrow.",
+    search_campaigns: "Search campaigns...",
+    search_donors: "Search donors...",
+    search_transactions: "Search transactions...",
+
+    beneficiary_banner_heading: "Bring Hope to Those Who Need It Most.",
+    beneficiary_banner_description:
+        "Every beneficiary you register is verified through Qatar's national Sandi platform, ensuring aid reaches those who truly need it most.",
+    beneficiary_banner_description_strong:
+        "Together, let's ensure no family is left behind.",
+    search_beneficiaries: "Search beneficiaries...",
+
+
     // Translated values from dashboardData.js
     values: {
         // Stats labels

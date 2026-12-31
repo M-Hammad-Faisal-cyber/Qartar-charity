@@ -15,8 +15,6 @@ const Donor = () => {
         <ActiveCampaigns />
         <DonationTransparency/>
         <ChooseUs />
-        <h1>Donor page</h1>
-      
     </div>
   )
 }

@@ -19,7 +19,7 @@ const Home = () => {
       <PlatFormOverview />
       <UsersSayCta />
       <Faq /> 
-      <h1>Home</h1>
+
     </div>
   )
 }

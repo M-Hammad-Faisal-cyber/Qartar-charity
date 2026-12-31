@@ -181,7 +181,7 @@ const Donors = () => {
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder={t("search_donors", "Search donors...")}
+                            placeholder={t("search_donors")}
                             aria-label={t("search_donors", "Search donors...")}
                             className="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-9 pr-9 text-sm outline-none focus:border-[#6B2B2E]"
                         />
@@ -310,9 +310,7 @@ const Donors = () => {
                 </div>
             </div>
 
-            {/* ==========================================================
-                MODAL — add | view | edit | delete
-               ========================================================== */}
+            {/*  MODAL — add | view | edit | delete */}
             {modal.mode && (
                 <div
                     className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"

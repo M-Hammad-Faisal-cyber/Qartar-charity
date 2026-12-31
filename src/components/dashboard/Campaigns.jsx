@@ -3,10 +3,9 @@ import { useTranslation } from "react-i18next";
 import { useDashboard } from "../../context/DashboardContext";
 
 const CATEGORY_OPTIONS = ["Medical", "Education", "Emergency", "Food Relief"];
-const STATUS_OPTIONS = ["Approved", "Pending", "Rejected"];
 
 const Campaigns = () => {
-    const { dashboardData, updateData } = useDashboard();
+    const { dashboardData, updateData , dashboardextra } = useDashboard();
     const { t } = useTranslation("dashboard");
 
     const [searchQuery, setSearchQuery] = useState("");
@@ -23,7 +22,7 @@ const Campaigns = () => {
 
     const campaigns = dashboardData.campaigns || [];
 
-    // ---------------- Search pipeline ----------------
+    // Search pipeline 
     const filteredCampaigns = !searchQuery.trim()
         ? campaigns
         : campaigns.filter((c) => {
@@ -44,7 +43,7 @@ const Campaigns = () => {
     const isFiltering = searchQuery.trim() !== "";
     const handleClearSearch = () => setSearchQuery("");
 
-    // ---------------- Modal handlers ----------------
+    //  Modal handlers
     const openAdd = () =>
         setModal({
             mode: "add",
@@ -60,7 +59,7 @@ const Campaigns = () => {
         setModal((m) => ({ ...m, data: { ...m.data, [field]: value } }));
     };
 
-    // ---------------- Actions ----------------
+    //  Actions 
     const handleSaveAdd = (e) => {
         e.preventDefault();
         if (!modal.data.name.trim() || !modal.data.goal) return;
@@ -111,9 +110,7 @@ const Campaigns = () => {
                 {t("manage_campaigns")}
             </h1>
 
-            {/* ==========================================================
-                BRANDED QATAR CHARITY NOTE — replaces old form
-               ========================================================== */}
+            {/* BRANDED QATAR CHARITY NOTE — replaces old form  */}
             <div className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#6B2B2E] via-[#7D2B2E] to-[#4A2E2B] p-6 text-white shadow-lg sm:p-8">
 
                 {/* Decorative circles */}
@@ -139,28 +136,19 @@ const Campaigns = () => {
                                 <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1" />
                                 <circle cx="12" cy="12" r="3.5" />
                             </svg>
-                            {t("banner_badge", "Qatar Charity")}
+                            {t("brand")}
                         </span>
 
                         {/* Heading */}
                         <h2 className="mt-3 text-xl font-bold leading-tight sm:text-2xl lg:text-3xl">
-                            {t(
-                                "banner_heading",
-                                "Amplify Your Mission. Ignite Hope."
-                            )}
+                            {t("heading")}
                         </h2>
 
                         {/* Description */}
                         <p className="mt-2.5 text-sm leading-6 text-white/85 sm:text-base sm:leading-7">
-                            {t(
-                                "banner_description",
-                                "Every campaign you launch reaches thousands of verified donors across Qatar through RACA-approved, Sandi-integrated channels."
-                            )}{" "}
+                            {t("description")}{" "}
                             <span className="font-semibold text-white">
-                                {t(
-                                    "banner_description_strong",
-                                    "Together, let's build a more generous tomorrow."
-                                )}
+                                {t("footerText")}
                             </span>
                         </p>
                     </div>
@@ -188,9 +176,7 @@ const Campaigns = () => {
                 </div>
             </div>
 
-            {/* ==========================================================
-                EXISTING CAMPAIGNS — search + actions
-               ========================================================== */}
+            {/* EXISTING CAMPAIGNS — search + actions */}
             <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
 
                 {/* Header row — heading + search */}
@@ -218,7 +204,7 @@ const Campaigns = () => {
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            placeholder={t("search_campaigns", "Search campaigns...")}
+                            placeholder={t("search_campaigns")}
                             aria-label={t("search_campaigns", "Search campaigns...")}
                             className="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-9 pr-9 text-sm outline-none focus:border-[#6B2B2E]"
                         />
@@ -347,9 +333,7 @@ const Campaigns = () => {
                 </div>
             </div>
 
-            {/* ==========================================================
-                MODAL — add | view | edit | delete
-               ========================================================== */}
+            {/* MODAL — add | view | edit | delete */}
             {modal.mode && (
                 <div
                     className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
